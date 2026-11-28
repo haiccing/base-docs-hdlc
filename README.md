@@ -250,25 +250,39 @@ then regularly run larger tests with main commit at the end"):
   is tested in that package, its own copy of everything, not in every
   package there is. A prompt for the larger test carries its surface;
   one without it is not ready to be handed over.
-- **Each change its own commit, on a small test where it is
-  exercised**: one module's tests, or one package's pre-release
-  (rebuilt, its `full` set run from its bundle, the report written into
-  `test-reports/` and committed with it); documentation alone: the
-  READMEs' check. Not every package that carries a changed module, no
-  end-to-end script, for an edit. A package runs self-contained, its
-  own copy: a release built from a tested change stays valid.
-- **The larger test closes a batch**: when a step of a design is
-  complete, at the latest at the end of a working day: the full test of
-  a commit of the execution branch; passed whole, that commit goes to
-  `main`. `main` only ever holds a state the larger test passed. What
-  it finds is searched commit by commit, fixed forward.
-- **The larger test is run on the local machine**, by the local agent
-  (the human, 2026-11-25: "you do the quick checks here, but the long
-  test we run local"): the commit of the execution branch its prompt
-  names, every package's pre-release with it, its reports written
-  there; passed whole, the local agent merges that commit to `main`.
-  Where the work is done, the quick checks only: the small tests, and
-  one end-to-end script where a change calls for it.
+- **Package-scoped changes, tested on the package's footprint** (the
+  human, 2026-11-28: "We do package scoped changes, and test on the
+  package footprint"; "A runtime that works works everywhere ...
+  packages are self-contained"): a change is made for a package, each
+  its own commit, and tested where it is exercised: its modules' own
+  tests and that package's pre-release (rebuilt, its `full` set run
+  from its bundle, the report written into `test-reports/` and
+  committed with it); documentation alone, the READMEs' check. A
+  package runs self-contained, its own copy of every module it carries:
+  a module tested in the package it is about is tested, its copies in
+  the other packages the same code, brought up at the next build and
+  not tested again for it; a release built from a tested change stays
+  valid. No end-to-end script for an edit; one where a change is about
+  the install whole (the boot, the `haicc` command, a deploy).
+- **A batch makes up a local build and test unit** (the human: "Once a
+  batch is completed that makes up a local build and test unit we do
+  the long tests"): changes are batched up, a step of a design or a
+  substantial piece of it, its closing cold review gone through, then
+  handed to the local agent as one commit of the execution branch. Its
+  run is the long test: every package's pre-release with it, the
+  checks, the end-to-end scripts; passed whole, that commit goes to
+  `main`, and each package that passed is released on its own. `main`
+  only ever holds a state the long test passed. What it finds is
+  searched commit by commit, fixed forward.
+- **The long test is non-blocking** (the human: "We should run these
+  long test in non-blocking mode, i.e. be able to start the next
+  development round"): run on the local machine by the local agent (the
+  human, 2026-11-25: "you do the quick checks here, but the long test
+  we run local"), while the next development round goes on, on a branch
+  of its own (`execute/next`, "Branches"); the batch's commit frozen
+  until its note is on `main`. Where the work is done: the
+  package-scoped tests only, and before a handover the rebuild and the
+  working set's end-to-end script once, a slip found in a minute.
 - **The full test, every so often** (overnight): every package's
   pre-release, the strict release check (every package's report
   current), the boot's test several times, every end-to-end script.
@@ -292,10 +306,6 @@ then regularly run larger tests with main commit at the end"):
   nothing by accident fails.
 - **No commit while a build runs** over the tree: it catches files
   mid-rewrite.
-- **Partial while changes are made**: not every build every time. A
-  batch of changes, then one rebuild and what the changes touch: the
-  changed packages' pre-releases, the checks; documentation alone, the
-  checks and the docs view. Everything in the full test.
 - **The implementation validation**: every pattern a package implements
   (its kind, a layer, hooks, a service, a continuation script) has a
   how-to naming it; one without fails the code check.
@@ -424,7 +434,17 @@ with the human); the design: `base-docs-vision`, "Type system" and
   way we can discuss inaccurracys in the documentation as well").
   The cold review: an agent with no context of the work reads the task
   and the documentation packages whole, writes what they settle for the
-  step, by document and section, then compares the step's plan with it:
+  step, by document and section, then compares the step's plan with it.
+  The plan it is given lists every action of the step (the human,
+  2026-11-28: "the plan you submit for cold review should include all
+  actions, so that the reviewer can validate them against the
+  documentation"): each change by file, each test written and run, each
+  page touched, the commits, the handover; not a design alone. **Signed
+  off by the reviewer** (the human, 2026-11-28: "you need sign-off by a
+  reviewer before you can proceed with a plan or mark an item as done"):
+  what a review raised, once gone through and brought in line, is put
+  back to a reviewer, who confirms each point closed; a plan goes ahead,
+  and an item is done, only on that sign-off. It reads:
   where the plan contradicts the documentation, what it is silent on,
   where the documentation conflicts with itself or is out of date, what
   it leaves open. The collaborative review: the team goes through what
