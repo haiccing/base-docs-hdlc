@@ -422,6 +422,22 @@ with the human); the design: `base-docs-vision`, "Type system" and
 - **Scheduled work**: requests, from a person or from `haici`, planned
   into phases and items; an agent takes up an item it may do alone.
 - **Tasks have labels**, meaningful, named whenever a task is.
+- **A step's scope, taken from the vision** (the human, 2026-11-28: "I
+  think that is where vision comes into play. This is added to the
+  vision, but whenever we do the work we first decide what is in scope
+  (of the vision) and what is left out. The route to getting there is by
+  creating an operational platform with documentation that is
+  consistent with it"): the vision holds the whole; each piece of work
+  first says what of it is in scope and what is left out; the route is
+  an operational platform with documentation consistent with it, held
+  so by the reviews and their sign-off.
+- **Localised, then the ripples** (the human: "What we still need to
+  learn is how to work localised, implement and test localised, and
+  then let background processes do the ripples on the lake that travel
+  the full distance"): a change worked, implemented and tested where it
+  is (the package's footprint, "Validation"); what it touches further,
+  the other packages' copies, the long test, the release, carried out
+  by background processes, not waited for. Being learnt.
 - **A new pattern, a how-to**: a pattern not done before gets a how-to:
   a proof of concept first, saved as a how-to, then the implementation.
   The how-to lives in the package the pattern belongs to and names it,
