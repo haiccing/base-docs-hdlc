@@ -242,6 +242,14 @@ needs to be larger. We can do (small) single package testing where the
 change is being exercised. Build up batch of change in execute/main,
 then regularly run larger tests with main commit at the end"):
 
+- **A value the code writes by a known type is type checked by tests**
+  (the human, 2026-11-29: "code that can be type checked by tests after
+  implementation does not need the use of AVRO schema to write"): what
+  it writes is checked against the real type in the test of the package
+  that declares it, the module's own tests with stand-ins ("Schema
+  migration", "A type is a package's, its check the package's"); at
+  runtime it writes without the schema (`base-docs-avro`, "Data
+  shapes").
 - **A test has its surface defined** (the human, 2026-11-26: "testing
   needs a proper test surface definition"): before a test is asked for,
   what it covers is written down: the packages and modules in it, what
@@ -336,7 +344,7 @@ with the human); the design: `base-docs-vision`, "Type system" and
   the code that calls them.
 - **A type is a package's, its check the package's**: a module's code
   is checked against the types in the test of the package that declares
-  them, not in the module's own.
+  them, not in the module's own; the module's own tests use stand-ins.
 - **The smallest whole is the runtime alone**: an mrepo of the runtime
   package's structure, its process started, a request dropped into its
   inbox folder and read back completed (its `start` test): no boot, no
