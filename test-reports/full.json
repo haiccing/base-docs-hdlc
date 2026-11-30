@@ -1,8 +1,8 @@
 {
   "package": "haiccing/base-docs-hdlc",
-  "content": "c775f04d2f9abbbde9c52b13607cd5a9ecafa801cc60e4157d23e7bb591d0fd8",
+  "content": "c11847e166e0861d1ae48c19a09d38ae5b9f9d2f9b8bd14cdf5590564ffdb82b",
   "bare": "v1.36.0",
-  "date": "2026-11-30T00:00:07.020Z",
+  "date": "2026-11-30T09:34:02.679Z",
   "set": "full",
   "ok": true,
   "units": [
@@ -131,8 +131,8 @@
         "total": 28
       },
       "asserts": {
-        "passed": 101,
-        "total": 101
+        "passed": 106,
+        "total": 106
       },
       "failures": []
     }

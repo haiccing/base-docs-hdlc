@@ -10,28 +10,11 @@ not built yet is its page's own, not an issue here.
 
 ## Exception patterns
 
-Processing is driven by data patterns; what is built is the happy
-path, and an exception pattern with no execution path yet is a known
-issue, not a reason to stop (the human, 2026-11-29: "These are data
-patterns that we don't have 'an execution path' for. And on review
-there is pressure to resolve them in 'direct code'. However, our
-processing is data driven - by data patterns. It is like implementing
-happy path, but nothing yet for exception path. These should not hold
-us up, but it should be known (known issues). However, there should be
-trace of the exception - somewhere. Then log analysis can reveal it on
-error investigation"; "if it is a real 'silent error' then it will be
-caught by timeouts. However, we encountered error conditions that
-couldn't be added to the request but are known and not logged. These
-should be logged (with ids etc). Then analysis can link timeouts to
-errors").
-
-- **A silent error** is caught by a timeout (not built).
-- **A known error condition that cannot be added to a request** is
-  logged, with its ids (the mrepo, the record's offset, the request's
-  name and number, its `parent`), so analysis links a timed-out
-  request to it. Not built: the runtime log.
-- **Its execution path** is designed later, as a data pattern, not
-  patched in direct code on review.
+An exception pattern with no execution path yet is handled by
+`base-docs-hdlc`'s rule, "Single concern", "An exception path never
+holds the work up": it goes here, its trace where there is one. The
+issue is the behaviour that results (a request waits, saying nothing);
+the path not built is the rule's and the vision's, not an issue.
 
 ## Keeping it
 
@@ -55,13 +38,13 @@ errors").
   yet, a request waits instead of failing, and nothing times it out yet.
   Where it is simple, a request is completed failed with the error
   inside, so the error goes on to whoever waits for it. The cases known
-  are the entries below that wait or hang: a subrequest or continuation
-  refused by types, a request waiting on a job after a restart, a boot
-  hook line that sends a command on.
+  are the entries below that wait or hang: a request waiting on a job
+  after a restart, a boot hook line that sends a command on, a file in
+  an inbox folder that does not read, a record not shaped as a request.
 
 - **A runtime's own errors are discarded** (seen 2026-11-29): said on
-  stderr (`mrepo-base-runtime`), which a deployed runtime's start sends
-  to nothing; only a stall is kept, beside the mrepo
+  stderr (`mrepo-base-runtime`), which its start sends to nothing
+  (`mrepo-base-runtime`, `start`; a package's program the same); only a stall is kept, beside the mrepo
   (`runtime-stall.json`). No trace of a known error condition outside a
   request.
 - **The runtime package's deployed test failed once, saying nothing**
@@ -79,11 +62,6 @@ errors").
   `boot` hook. Noted, not changed (the human, 2026-11-27: "take note of
   it as known issue"). Affects a command that arrives while the
   commission runs: what the commission does is not all done yet.
-- **A subrequest refused by types at the mrepo it was sent to never
-  comes back**, and **a continuation refused by types here is pushed
-  again every pass** (2026-11-29): both from the inbox's type check;
-  gone when that check is removed. Not reached on one release (one set
-  of types).
 - **An apostrophe in a test's title or message breaks its file**: the
   parser of a test run's output; a filter on the output hides it.
   `base-docs-hdlc`, "Validation", reads a run's last lines for it.
@@ -106,3 +84,45 @@ errors").
   opens, so a request one of them sends a command on from waits and is
   never continued. A commission hook's lines run with the inbox open.
   No boot hook does it today.
+- **A file in an inbox folder that does not read stops the mrepo,
+  saying nothing to its sender** (seen 2026-11-30, in the request
+  module's tests; `mrepo-base-request`, `lib/boxes.js`, `checkpoint`;
+  the runtime's pass, `mrepo-base-runtime`): an mrepo's inbox folder
+  (`<dir>/haicc/inbox/`) is committed into its inbox layer at the start
+  of each of its runtime's passes, each record read as JSON first; a
+  file there that is not JSON fails that commit, so every pass fails at
+  it: nothing is taken in, executed or continued after it. Its only
+  trace is on stderr, which an install discards (the entry above). The
+  intake itself completes a record that does not read failed, the error
+  inside; the folder's commit before it does not. Not seen from a
+  sender: `drop` writes whole, renamed into place.
+- **A record with a readable command but not shaped as a request stalls
+  the mrepo, saying nothing** (seen 2026-11-30, in the closing review of
+  the inbox check's removal; `mrepo-base-request`, the intake): the
+  intake admits a record whose value has a command it can read, whatever
+  else it holds; one not shaped as a request then fails every pass,
+  recording nothing, and the mrepo takes nothing more in. Writers into
+  the inbox are trusted (`base-docs-avro`, "Internal is trusted"), and
+  the working set's own writers always write a whole request: not seen
+  from them.
+- **An mrepo's first service state is laid by several packages, the
+  last one counting** (seen 2026-11-30, in a review; the service state
+  topic's first record, `runtime/service-state/first.json`, laid by
+  `base-package-runtime`, `base-package-service` and, once brought
+  over, the packages that define a service-managed mrepo; `mrepo-base-boot`,
+  `lay`, runtime config from the last package only): the same first
+  state in each, so one copy is enough; harmless today. The parked
+  packages that define one (the haicc, peer and docs components, the
+  workbench, `base-package-splectral`, `base-package-howto`) still lay
+  `runtime/service.json`, and get no service state under the new
+  modules until brought over. Its variant,
+  `avro/variants/runtime/service-state`, is laid by the runtime package
+  in every mrepo, those with no service too (the boot mrepo, the schema
+  registry): a variant at a position nothing writes. Noted for review
+  (the human, 2026-11-30: "Put on backlog for review. Known issue").
+- **Pending is read in commit order, as a folder** (seen 2026-11-30, in
+  a review; `mrepo-base-request`, `request`, the queue read by the
+  layer's `arrived()`): `request/pending/default` declares no structure
+  (a folder, no declared constraints), so its requests are taken in the
+  order the layer's commits added them, not by an order a declaration
+  says; the same order today, one writer and one commit a request.
