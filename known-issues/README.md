@@ -78,7 +78,7 @@ the path not built is the rule's and the vision's, not an issue.
   housekeeping, not built). Affects an action that waits on a job when
   its runtime is stopped meanwhile.
 - **A boot hook line that sends a command on hangs the boot, saying
-  nothing** (2026-11-29; an mrepo's `boot` hook, `/runtime/hooks/boot.haicc`,
+  nothing** (2026-11-29; an mrepo's `boot` hook, its hooks record's `boot`,
   and the runtime's way back, `mrepo-base-runtime`): the way back runs
   only while the inbox is open, and the boot hook's lines run before it
   opens, so a request one of them sends a command on from waits and is
@@ -126,3 +126,51 @@ the path not built is the rule's and the vision's, not an issue.
   (a folder, no declared constraints), so its requests are taken in the
   order the layer's commits added them, not by an order a declaration
   says; the same order today, one writer and one commit a request.
+- **An XPath query over a topic reads all its records, not its latest**
+  (2026-11-30, the variants' second step; `mrepo-base-xpath`, `query`):
+  a document topic (the links' index, the active protocols, the types
+  held) is a folder of records, each the whole document as it was; a
+  query over it (`links */value/links[uri='local/host']`) selects from
+  every record, so a link removed since is still found in an earlier
+  one. The code reads the latest (`mycelium-topic-folder`'s `latest`);
+  a query reads the latest when the logical XPath reads variants (not
+  built). Affects an mrepo's own lookups by query.
+- **The registry link's variant is laid in every mrepo, the registry's
+  too** (2026-11-30; `base-package-runtime`, `mrepo/avro/variants/avro/registry/link.json`),
+  as the service state's is: the schema registry has no registry link,
+  so its variant names a topic nothing writes there. Harmless.
+- **Parked code imports what moved or went** (2026-11-30, the variants'
+  second step; `mycelium-topic-folder` took the record helpers and the
+  streaming folder, `mrepo-base-request` offering none of them; no
+  export is kept for parked code): `mrepo-base-howto` (`nameOf`),
+  `splectral-server` (`nameOf`), `mrepo-base-container` (`linkPath`,
+  gone with the link a file) import names that are no longer there, so their packages'
+  bundles built from today's modules do not load (the how-to, SPLectral
+  and container packages, the workbench and the components that carry
+  them); and parked code reads the forms of before
+  (`/packages/manifest.json`, `/protocols/<name>.json`,
+  `/links/<key>.json`: `mrepo-base-crud`, the container replica,
+  `splectral-server`). Each stays at its last release until it is
+  brought over; the code check reads the how-to script by its reader
+  alone (`tools/code-check.js`).
+- **Parked packages lay the registry link of before** (2026-11-30):
+  the packages that define a parked mrepo (the haicc, peer and docs
+  components, the workbench, `base-package-splectral`,
+  `base-package-howto`, ...) lay `mrepo/avro/registry/link.json`, not
+  the laid record `avro/registry/link/first.json`, and no links' index:
+  under today's modules their mrepos have no registry link (a type not
+  held cannot be requested there) and an empty links' index until a
+  deploy adds to it.
+- **`mycelium-container-document`'s `documents` is misnamed** (2026-11-30):
+  the module keeps a folder of documents, a file each, not a container
+  document (a document that contains records); it is to be moved when
+  its users (`mrepo-base-request`'s side queues, `mycelium-value-avro`,
+  `splectral-server`) are brought over.
+- **A request's elapsed time can be negative** (seen 2026-11-30, once,
+  in the local run of `b7d3f00`, `base-component-avro-registry`'s
+  pre-release; `mrepo-base-execute`, `processing.metrics.ms`,
+  `Date.now() - began`): measured by the wall clock, so a clock step
+  backward during an action (the local machine is WSL2, its clock
+  adjusted) gives a negative time and fails the test asserting `ms >= 0`;
+  not reproduced in five re-runs. Fixed by a monotonic clock, not yet
+  done.

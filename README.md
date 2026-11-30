@@ -277,6 +277,16 @@ needs to be larger. We can do (small) single package testing where the
 change is being exercised. Build up batch of change in execute/main,
 then regularly run larger tests with main commit at the end"):
 
+- **Develop on the smallest package ring** (the human, 2026-11-30: "We
+  should do this from now on: development using the minimum ring of
+  packages (each package has a dependency list)"; "when doing xpath
+  initial development we can limit it to the runtime ring ... and once
+  it is signed off there we can expand it"; "we can deploy with boot out
+  of the ring, would be good to try"): a change is developed and tested
+  on the smallest package ring that contains it (`base-docs-haicc`,
+  "Terms", package ring), the ring deployed by boot from outside it as
+  its end-to-end test; signed off there, it is expanded outward, a
+  package at a time.
 - **A value the code writes by a known type is type checked by tests**
   (the human, 2026-11-29: "code that can be type checked by tests after
   implementation does not need the use of AVRO schema to write"): what
@@ -369,6 +379,15 @@ with the human); the design: `base-docs-vision`, "Type system"; the
 boot's layers, `base-docs-haicc`, `boot`; the rules for the data:
 `base-docs-avro`.
 
+- **Parked means not active, not considered** (the human, again, 2026-11-30: "why do you take parked code into account? parked = not active --> don't consider it"; "can you please make it explicit"; "I have been telling you this for ages now, and you keep asking ..."): a parked
+  package or module is not taken into account. Active code never
+  imports it, never keeps an export, a form or a path for it, and its
+  tests and checks are not run; a change to active code that breaks it
+  is expected, not a reason to change course. It stays at its last
+  release until it is brought over, a redesign onto the current form,
+  not a repair. The tools skip it: one list of the parked packages
+  (`tools/lib/parked.js`), read by `release.js`, `code-check.js` and
+  `info-extract.js` (below, "Tooling").
 - **A package at a time, in place** (the human, 2026-11-26: "I prefer
   to keep names, we do the schema upgrade per package, don't use
   non-migrated code"): its name kept, its types declared
@@ -587,7 +606,13 @@ prints one line of JSON a result, so another can use it.
 - `products.sh <module>`, `packages.sh -m <what> <org>/<package>`: the
   product repositories updated.
 - `lib/orgs.js`: the organisations, one list every tool reads: each its
-  template and the organisations its packages may depend on.
+  template and the organisations its packages may depend on; the
+  packages here, the parked left out.
+- `lib/parked.js`: the parked packages, one list (`<org>/<package>`;
+  above, "Schema migration"): `release.js` does not rebuild them (their
+  last bundle kept in the sources), `code-check.js` and
+  `info-extract.js` do not check them (nor the modules only they carry,
+  `code-check.js`).
 - `info-extract.js`, `code-check.js`: the checks; `info-view.js`: the docs
   view, the docs mrepo of a transient install (every package the sources
   offer) in one page, browsed by keywords.
