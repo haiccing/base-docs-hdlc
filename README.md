@@ -12,6 +12,7 @@ wrong, it is raised.
 
 ## Links
 
+- [known-issues](known-issues/)
 - [test](test/)
 - [test-reports](test-reports/)
 - [modules](modules/)
@@ -324,8 +325,8 @@ then regularly run larger tests with main commit at the end"):
   release check, every report current, is the full test's.
 - **A test waits for a process to end** (`kill -0`), not only for it to
   stop answering; nothing left running after a run.
-- **A test run's last lines are read**: an apostrophe in a test's title
-  or message breaks its file, and a filter on the output hides that.
+- **A test run's last lines are read**: a filter on the output can hide
+  a broken file (a known issue: "known-issues").
 
 ## Schema migration
 
