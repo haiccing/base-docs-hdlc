@@ -46,7 +46,11 @@ says where it is built.
   understood, run and verified, its instrumentation and audit included,
   and meets its environment through its interface; done is decided
   mechanically from execution data. Built: sealed packages, their
-  reports.
+  reports; a request in processing (the human, 2026-11-29: "this is
+  self-containment in action - what is carried around (request) has the
+  knowledge to function"): its `sent` names its child, its `parent`'s
+  number its parent's execution branch, which holds the rest; across a
+  link as here, no look-up (`base-docs-package`, `mrepo/request`).
 - **A test reads execution data**: execution records; a separate reading
   gives a verdict, a narrative or a diagnosis. In part: the test
   reports.
@@ -157,6 +161,24 @@ says where it is built.
   different"): inside, nothing is validated; a request fails when the
   work cannot be done (a type or variant that cannot be resolved, bytes
   that cannot be encoded or decoded), saying why.
+- **An exception path never holds the work up** (the human,
+  2026-11-29: "These are data patterns that we don't have 'an execution
+  path' for ... It is like implementing happy path, but nothing yet for
+  exception path. These should not hold us up, but it should be known
+  (known issues). However, there should be trace of the exception -
+  somewhere"; "If possible just complete the request with error inside
+  (escalating the error so to speak)"; "For now we have to amend the
+  rules so that we don't get stuck on exception path cases"):
+  processing is data-driven; what is built is the happy path; an
+  exception pattern with no execution path yet goes, in this order:
+  into the request, completed failed with the error inside, where that
+  is at hand and simple; else a known issue (`known-issues`), its trace
+  where there is one; else it is silent, a timeout's. Where a condition
+  cannot go into a request, it is logged with its ids once the local
+  execution plane has its message logs (not built: the runtime and the
+  execution context, each a log of its own, its levels by the
+  settings). An exception path is designed later, as a data pattern,
+  never patched in direct code on review.
 - **Knowledge stays with its concern**: a part knows only what its
   concern needs.
 - **What is there is used as it is**: something new is made only where
@@ -172,6 +194,18 @@ says where it is built.
   folder, reached from the one above. The generic lives in the
   documentation packages; a package or a module documents only what is
   its own. A decision and its reason: the record of the work.
+- **A concern made visible, a page of its own** (the human,
+  2026-11-30: "we need a review on this documentation change and
+  'visible' approach in general"; on its review, "I agree"): where a
+  concern crosses several packages (no package's page its home), has
+  an order or a relation no single page shows, is asked for by name,
+  and its page carries a keeping rule. That page owns only what is no
+  package's (the order, the relations, each part's status, the senses
+  of a word, why each is so now and how it is expected to evolve,
+  marked as such); everything else stays where it is and is pointed to,
+  from the page outward. Built: `known-issues` (an issue has no other
+  home); `base-docs-haicc`, `boot` (the senses of the word, the order
+  of its layers and stages).
 - **A page in a step's documentation pass is read whole** (the human,
   2026-11-27: "yes, add it"): every statement set beside what is built,
   not searched for the change in hand; a page left behind by an earlier
@@ -331,10 +365,13 @@ then regularly run larger tests with main commit at the end"):
 ## Schema migration
 
 How the packages are brought to schemas, while it lasts (2026-11-26,
-with the human); the design: `base-docs-vision`, "Type system" and
-"Solutions"; the rules for the data: `base-docs-avro`.
+with the human); the design: `base-docs-vision`, "Type system"; the
+boot's layers, `base-docs-haicc`, `boot`; the rules for the data:
+`base-docs-avro`.
 
-- **A package at a time, in place**: its name kept, its types declared
+- **A package at a time, in place** (the human, 2026-11-26: "I prefer
+  to keep names, we do the schema upgrade per package, don't use
+  non-migrated code"): its name kept, its types declared
   in its `types/`, its code brought to them; migrated code never calls
   a package not yet migrated. The order: the runtime, `protocol`, then
   the packages a component is made of.
@@ -440,6 +477,12 @@ with the human); the design: `base-docs-vision`, "Type system" and
   first says what of it is in scope and what is left out; the route is
   an operational platform with documentation consistent with it, held
   so by the reviews and their sign-off.
+- **Two modes, design and implementation** (the human, 2026-11-30:
+  "can you please remember from here after that evolution of design means things change. When we design we update the documentation to our decision, when we implement we validate the implementation against our documentation. Please have these two distinct modes clear."): designing, the design evolves and
+  things change: a decision is written into the documentation, the rules
+  it changes amended with it, a rule already written being input to the
+  discussion, not a constraint on it; implementing, the implementation is
+  validated against the documentation, which is then the reference.
 - **Localised, then the ripples** (the human: "What we still need to
   learn is how to work localised, implement and test localised, and
   then let background processes do the ripples on the lake that travel
@@ -490,6 +533,13 @@ with the human); the design: `base-docs-vision`, "Type system" and
   review holds the step's own code to the rules; what it finds out of
   scope (a parked package, another package's fault) is noted, not
   fixed, and picked up by the review of the step that touches it.
+  **An unhandled exception pattern, in review** (from "An exception
+  path never holds the work up"): named as a data pattern (what data,
+  where, what it leaves waiting); told apart from a bug (a pattern the
+  built path is made for and gets wrong: a must); its trace checked in
+  that rule's order; its known-issues entry asked for; a note, not
+  holding the sign-off, unless it writes wrong state; no direct code
+  proposed beyond completing the request failed with the error inside.
 - **Each part of the work is recorded**: what was built, what was
   decided while building and why, what was found, how it was validated.
 - **How a task reads**: **asked**, a request from a member, not yet
@@ -511,8 +561,11 @@ with the human); the design: `base-docs-vision`, "Type system" and
   roadmap when it is given a place in the order, and becomes scheduled
   work when it is designed and requested, taken up as requests and
   reported back; it leaves the vision then. The roadmap and the
-  scheduled work are our development's private data, kept together in a
-  repository of their own, not in a package.
+  scheduled work are our development's working data, kept together in a
+  repository of their own, public (the human, 2026-11-30: "We made the
+  roadmap public a while ago, and that is ok. Note it"), not in a
+  package; a package stands without it and refers to none of it
+  (self-contained).
 
 ## Tooling
 
