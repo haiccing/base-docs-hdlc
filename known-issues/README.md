@@ -50,8 +50,10 @@ the path not built is the rule's and the vision's, not an issue.
 - **The runtime package's deployed test failed once, saying nothing**
   (2026-11-28, the pre-release of `haiccing/base-package-runtime`,
   `/test/deployed`): the registry's deploy in the boot hook, "Failed,
-  nothing of it kept"; the rerun passed whole. Not seen since, in
-  several local runs. A failure that says nothing is itself one
+  nothing of it kept"; the rerun passed whole. Seen again (2026-12-01,
+  the cloud session, the runtime ring's first step, `ring-test.js`'s
+  stage 1): the same line, the same assertions; rerun with `--force` on
+  the same content, passed whole. A failure that says nothing is itself one
   ("Single concern": a failure says why).
 - **A command from outside can be taken in before an mrepo's
   commission is finished** (2026-11-27; every mrepo with a `commission`
@@ -134,7 +136,26 @@ the path not built is the rule's and the vision's, not an issue.
   every record, so a link removed since is still found in an earlier
   one. The code reads the latest (`mycelium-topic-folder`'s `latest`);
   a query reads the latest when the logical XPath reads variants (not
-  built). Affects an mrepo's own lookups by query.
+  built). Affects an mrepo's own lookups by query. Seen again
+  (2026-12-01, the runtime ring's first step): `exec.xpath` reads a
+  topic logically only where its folder declares its structure
+  (`offset-files`: `haicc/inbox`, `haicc/outbox`, `request/done`,
+  `xpath/log`); one that declares none (`runtime/*`, `protocols`,
+  `links`, `avro/*`) is read as a plain tree, its records earliest
+  first, so `take(1)` there is not its latest.
+- **A pass that fails loses the XPath log of the requests in it**
+  (2026-12-01; `mrepo-base-execute`, the XPath log): an execution
+  writes its request's completed `XPathRequest`s as the request ends; a
+  runtime's pass that fails before (`failed`) drops what it held, so
+  those queries are in no record. The request's own log still has its
+  `batch` entries at `verbose`.
+- **The XPath log's variant is laid where nothing writes it yet**
+  (2026-12-01; `base-package-runtime`,
+  `mrepo/avro/variants/xpath/log.json`), as the service state's and the
+  registry link's: the log is written only for an `XPathRequest` made
+  through `exec.xpath`, and no active code calls it yet (its first
+  readers come as the code is switched over), so the variant names a
+  topic nothing writes. Harmless.
 - **The registry link's variant is laid in every mrepo, the registry's
   too** (2026-11-30; `base-package-runtime`, `mrepo/avro/variants/avro/registry/link.json`),
   as the service state's is: the schema registry has no registry link,
