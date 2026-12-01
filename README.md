@@ -277,6 +277,54 @@ needs to be larger. We can do (small) single package testing where the
 change is being exercised. Build up batch of change in execute/main,
 then regularly run larger tests with main commit at the end"):
 
+- **Scope by step, unit and milestone** (the human, 2026-11-30:
+  "Development goes as follows: first there is the design, from that we
+  get where changes are to be made. If possible we make them one area at
+  a time, in this case within the scope of a single package. If that is
+  not possible, then the scope is more than one package. That sets the
+  scope of the test rig ... That means that we work with a scope per
+  step. At the end of a unit we test the whole dev surface. Then at
+  regular intervals we test the whole 'deploy' surface"; "If you tie
+  full surface to a milestone the I would include a daily (overnight)
+  test if the milestone spans longer than a day. The scope of the
+  overnight test run can be set appropriately"):
+  - **A step**: one area of change, a single package where possible,
+    else the fewest that hold it; its packages the test rig's input,
+    its scope their package rings and the modules they carry; developed
+    and tested within it.
+  - **A unit** (the steps of one design, a batch): at its end, the whole
+    dev surface, which is the ring developed on (the human, 2026-11-30:
+    "the whole dev surface is the ring no?"): the test rig on the
+    packages developed upon, run locally, its passing merged to `main`.
+  - **The overnight run, daily** (the human, 2026-11-30: "We are going
+    to set up daily overnight tests that will (at least) cover ongoing
+    dev plus packages that depend on it"): the ongoing development and
+    the packages that depend on it, outside its ring, a fixed scope the
+    rig computes.
+  - **A milestone** (a release): the whole deploy surface, what is
+    released and installed: a fresh install from the releases, the
+    end-to-end scripts on it.
+  Three levels (the human, 2026-11-30: "there is the dev testing, the
+  overnight dependent packages and the milestone full testing").
+  **A breaking change** (the human, 2026-11-30: "A (potentially)
+  breaking change is a change that affects input and output schema
+  contracts, or data contents"; "breaking is a judgment and dependent
+  has fixed scope"): a judgment, not the rig's; the overnight run tests
+  the dependents whatever is judged.
+  **The test rig**, scoped by the packages given (built, 2026-12-01,
+  "Tooling": `scope.js`, `ring-test.js`): the scope computed from one or
+  more packages, their rings and the modules they carry, never written
+  by hand; the packages given are the caller's, what state they are in
+  not the rig's. In stages, each only when the one before passed: the
+  scope's packages changed since the step's branch point ("Branches")
+  pre-released, the cheapest that can fail first; the rest of the scope
+  pre-released, the checks over it, and a deploy test: an install made
+  from scratch on a sources folder of its own, holding the scope and
+  what the install needs to come up (the app, the boot and its
+  fixtures: support only, not tested), its rings deployed and their
+  validation tests run where they run, torn down; with `--dependents`
+  (the overnight run's), the same over the packages that depend on
+  them.
 - **Develop on the smallest package ring** (the human, 2026-11-30: "We
   should do this from now on: development using the minimum ring of
   packages (each package has a dependency list)"; "when doing xpath
@@ -285,8 +333,8 @@ then regularly run larger tests with main commit at the end"):
   of the ring, would be good to try"): a change is developed and tested
   on the smallest package ring that contains it (`base-docs-haicc`,
   "Terms", package ring), the ring deployed by boot from outside it as
-  its end-to-end test; signed off there, it is expanded outward, a
-  package at a time.
+  its end-to-end test (the rig on the ring's package); signed off there,
+  it is expanded outward, a package at a time.
 - **A value the code writes by a known type is type checked by tests**
   (the human, 2026-11-29: "code that can be type checked by tests after
   implementation does not need the use of AVRO schema to write"): what
@@ -300,30 +348,35 @@ then regularly run larger tests with main commit at the end"):
   what it covers is written down: the packages and modules in it, what
   is left out and why, what is run, what passing means. It follows from
   what changed and from what is self-contained: a change to a package
-  is tested in that package, its own copy of everything, not in every
-  package there is. A prompt for the larger test carries its surface;
-  one without it is not ready to be handed over.
+  is tested in that package's ring, not in every package there is. A
+  prompt for the larger test carries its surface: the packages given to
+  the rig, the branch it compares with, `--dependents` or not, the
+  scope `scope.js` gives, what is out and why, what passing means; one
+  without it is not ready to be handed over.
 - **Package-scoped changes, tested on the package's footprint** (the
   human, 2026-11-28: "We do package scoped changes, and test on the
   package footprint"; "A runtime that works works everywhere ...
   packages are self-contained"): a change is made for a package, each
-  its own commit, and tested where it is exercised: its modules' own
-  tests and that package's pre-release (rebuilt, its `full` set run
-  from its bundle, the report written into `test-reports/` and
-  committed with it); documentation alone, the READMEs' check. A
-  package runs self-contained, its own copy of every module it carries:
-  a module tested in the package it is about is tested, its copies in
-  the other packages the same code, brought up at the next build and
-  not tested again for it; a release built from a tested change stays
-  valid. No end-to-end script for an edit; one where a change is about
-  the install whole (the boot, the `haicc` command, a deploy).
+  its own commit, and tested where it is exercised: the rig on that
+  package, its ring's pre-releases (rebuilt, the `full` set run from the
+  bundle, the modules' own tests among it, the report written into
+  `test-reports/` and committed with it) and its deploy test; a small
+  edit, its modules' own tests or that package's pre-release alone;
+  documentation alone, the READMEs' check. A package runs
+  self-contained, its own copy of every module it carries: a module
+  tested in the ring it is about is tested, its copies in the packages
+  outside the ring the same code, brought up at the next build and
+  tested by the overnight run (`--dependents`, compared with `main`, the
+  last state the long test passed); a release built from a
+  tested change stays valid.
 - **A batch makes up a local build and test unit** (the human: "Once a
   batch is completed that makes up a local build and test unit we do
   the long tests"): changes are batched up, a step of a design or a
   substantial piece of it, its closing cold review gone through, then
   handed to the local agent as one commit of the execution branch. Its
-  run is the long test: every package's pre-release with it, the
-  checks, the end-to-end scripts; passed whole, that commit goes to
+  run is the long test: the rig on the ring developed on (the packages
+  the prompt names), then the working set's end-to-end script and the
+  boot's test; passed whole, that commit goes to
   `main`, and each package that passed is released on its own. `main`
   only ever holds a state the long test passed. What it finds is
   searched commit by commit, fixed forward.
@@ -333,13 +386,14 @@ then regularly run larger tests with main commit at the end"):
   human, 2026-11-25: "you do the quick checks here, but the long test
   we run local"), while the next development round goes on, on a branch
   of its own (`execute/next`, "Branches"); the batch's commit frozen
-  until its note is on `main`. Where the work is done: the
-  package-scoped tests only, and before a handover the rebuild and the
-  working set's end-to-end script once, a slip found in a minute.
-- **The full test, every so often** (overnight): every package's
-  pre-release, the strict release check (every package's report
-  current), the boot's test several times, every end-to-end script.
-  Before a milestone, too.
+  until its note is on `main`. Where the work is done: the rig on the
+  step's packages (never `--dependents`), and before a handover the
+  rebuild and the working set's end-to-end script once, a slip found in
+  a minute.
+- **The full test, at a milestone** (the three levels, above): every
+  package's pre-release, the strict release check (every package's
+  report current), the boot's test several times, every end-to-end
+  script; a fresh install from the releases.
 - **The checks**: the READMEs, the code, every package against the
   package structure: no problems.
 - **The runtime or the repository code changed**: the boot's test
@@ -386,7 +440,7 @@ boot's layers, `base-docs-haicc`, `boot`; the rules for the data:
   is expected, not a reason to change course. It stays at its last
   release until it is brought over, a redesign onto the current form,
   not a repair. The tools skip it: one list of the parked packages
-  (`tools/lib/parked.js`), read by `release.js`, `code-check.js` and
+  (`tools/lib/parked.js`), read by `release.js`, `lib/scope.js` (a scope refuses it), `code-check.js` and
   `info-extract.js` (below, "Tooling").
 - **A package at a time, in place** (the human, 2026-11-26: "I prefer
   to keep names, we do the schema upgrade per package, don't use
@@ -432,8 +486,9 @@ boot's layers, `base-docs-haicc`, `boot`; the rules for the data:
   is parked, awaiting schema enablement"; "No blanket approach, from
   package to package to limit testing surface"): its surface the
   packages brought to schemas so far and what was changed for them:
-  their pre-releases, the two checks, each deployed on its own and its
-  validation tests run in it. Passed, those packages are merged, pushed
+  the rig on the packages the prompt names (their rings' pre-releases,
+  the checks, the rings deployed and their validation tests run in
+  them). Passed, those packages are merged, pushed
   and released, each on its own. A parked package is not in the surface:
   unchanged in what it does, it stays at its last release until it is
   schema enabled; an end-to-end script comes back when every package it
@@ -451,6 +506,13 @@ boot's layers, `base-docs-haicc`, `boot`; the rules for the data:
   `execute/next`, made from that commit; the note in, `main` is merged
   into `execute/next`, and `execute/next` into `execute/main` when the
   next batch is handed over.
+- **A development step, a branch of its own** (the human, 2026-11-30:
+  "why not put it on a git branch, do the development and then check
+  where the changes are?"; its form left to the agent): `step/<label>`,
+  made from `execute/next` at the step's start, plain-merged back into
+  it when the step is done. Its branch point is the step's input; what
+  changed is the branch against it, files not yet committed included
+  (the rig's `--from`, "Validation").
 - **Plain merges**, no squash, no rebase: history reaches `main` as it
   happened. No force-push on any branch; a branch is deleted only after a
   plain merge.
@@ -612,8 +674,17 @@ prints one line of JSON a result, so another can use it.
   above, "Schema migration"): `release.js` does not rebuild them (their
   last bundle kept in the sources), `code-check.js` and
   `info-extract.js` do not check them (nor the modules only they carry,
-  `code-check.js`).
-- `info-extract.js`, `code-check.js`: the checks; `info-view.js`: the docs
+  `code-check.js`); `lib/scope.js` refuses them in a scope.
+- `scope.js <org>/<package>...`: a test's scope, the packages given
+  with the packages in their lists, one level, and the modules they
+  carry (`lib/scope.js`; our modules by name, `lib/ours.js`).
+- `ring-test.js <org>/<package>... [--from=<branch>] [--dependents]
+  [--force]`: the test rig over that scope ("Validation"); what changed
+  against the branch point with `--from` (default `execute/next`; a
+  batch's run on `execute/main`, `main`); its deploy test,
+  `base-linux-haicc`'s `test/ring.sh`.
+- `info-extract.js`, `code-check.js`: the checks, limited to the
+  packages given (none: every active one); `info-view.js`: the docs
   view, the docs mrepo of a transient install (every package the sources
   offer) in one page, browsed by keywords.
 - `docker.sh`: a Docker daemon made sure to answer.
