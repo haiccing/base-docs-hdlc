@@ -53,7 +53,21 @@ the path not built is the rule's and the vision's, not an issue.
   nothing of it kept"; the rerun passed whole. Seen again (2026-12-01,
   the cloud session, the runtime ring's first step, `ring-test.js`'s
   stage 1): the same line, the same assertions; rerun with `--force` on
-  the same content, passed whole. A failure that says nothing is itself one
+  the same content, passed whole. Seen more often since (2026-12-01,
+  the switch-over to logical XPath: two of three full pre-releases),
+  only inside the
+  full set, after its other units ran: the deployed test alone passed
+  whole each time (twice), so a state left by an earlier unit, or the
+  load, is the likelier cause; not looked into further yet. Its failing
+  line, the boot hook's registry deploy, reads the deploying mrepo's
+  manifest through XPath since 2026-12-01 (`boot/deploy` an action): to
+  watch. Seen again with the readers switched over (2026-12-01, the
+  readers step: the registry's deployed test, twice in four full runs,
+  the boot hook's registry deploy failing; the same content passed twice
+  alone, `--force`): more often under load, the cause still unknown. Seen at a
+  boot too (2026-12-01, an install by hand from the full sources: the
+  boot hook's registry deploy, "Failed, nothing of it kept", the
+  commission failed; the second install booted). A failure that says nothing is itself one
   ("Single concern": a failure says why).
 - **A command from outside can be taken in before an mrepo's
   commission is finished** (2026-11-27; every mrepo with a `commission`
@@ -120,8 +134,10 @@ the path not built is the rule's and the vision's, not an issue.
   modules until brought over. Its variant,
   `avro/variants/runtime/service-state`, is laid by the runtime package
   in every mrepo, those with no service too (the boot mrepo, the schema
-  registry): a variant at a position nothing writes. Noted for review
-  (the human, 2026-11-30: "Put on backlog for review. Known issue").
+  registry): a variant at a position nothing writes; read through XPath
+  such a position is a topic with no record (2026-12-01, the walk
+  through absent folders), none. Noted for review (the human,
+  2026-11-30: "Put on backlog for review. Known issue").
 - **Pending is read in commit order, as a folder** (seen 2026-11-30, in
   a review; `mrepo-base-request`, `request`, the queue read by the
   layer's `arrived()`): `request/pending/default` declares no structure
@@ -136,30 +152,25 @@ the path not built is the rule's and the vision's, not an issue.
   every record, so a link removed since is still found in an earlier
   one. The code reads the latest (`mycelium-topic-folder`'s `latest`);
   a query reads the latest when the logical XPath reads variants (not
-  built). Affects an mrepo's own lookups by query. Seen again
-  (2026-12-01, the runtime ring's first step): `exec.xpath` reads a
-  topic logically only where its folder declares its structure
-  (`offset-files`: `haicc/inbox`, `haicc/outbox`, `request/done`,
-  `xpath/log`); one that declares none (`runtime/*`, `protocols`,
-  `links`, `avro/*`) is read as a plain tree, its records earliest
-  first, so `take(1)` there is not its latest.
+  built). Affects an mrepo's own lookups by query. In part resolved
+  (2026-12-01, the switch-over to logical XPath): a topic is read logically by its variant,
+  flat or bucketed, from the latest back, so `take(1)` there is its
+  latest; the actions' readers take the latest so (2026-12-01,
+  `latestOf`); a filter over its records still selects from every
+  record.
 - **A pass that fails loses the XPath log of the requests in it**
   (2026-12-01; `mrepo-base-execute`, the XPath log): an execution
   writes its request's completed `XPathRequest`s as the request ends; a
   runtime's pass that fails before (`failed`) drops what it held, so
   those queries are in no record. The request's own log still has its
-  `batch` entries at `verbose`.
-- **The XPath log's variant is laid where nothing writes it yet**
-  (2026-12-01; `base-package-runtime`,
-  `mrepo/avro/variants/xpath/log.json`), as the service state's and the
-  registry link's: the log is written only for an `XPathRequest` made
-  through `exec.xpath`, and no active code calls it yet (its first
-  readers come as the code is switched over), so the variant names a
-  topic nothing writes. Harmless.
+  `batch` entries at `verbose`. More at stake since the readers switched
+  over (2026-12-01): every action-side read is a record.
 - **The registry link's variant is laid in every mrepo, the registry's
   too** (2026-11-30; `base-package-runtime`, `mrepo/avro/variants/avro/registry/link.json`),
   as the service state's is: the schema registry has no registry link,
-  so its variant names a topic nothing writes there. Harmless.
+  so its variant names a topic nothing writes there. Harmless: read
+  through XPath such a position is a topic with no record (2026-12-01,
+  the walk through absent folders), none.
 - **Parked code imports what moved or went** (2026-11-30, the variants'
   second step; `mycelium-topic-folder` took the record helpers and the
   streaming folder, `mrepo-base-request` offering none of them; no
