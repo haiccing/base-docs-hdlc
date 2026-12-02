@@ -178,7 +178,15 @@ says where it is built.
   execution plane has its message logs (not built: the runtime and the
   execution context, each a log of its own, its levels by the
   settings). An exception path is designed later, as a data pattern,
-  never patched in direct code on review.
+  never patched in direct code on review. Consistency is best effort:
+  happy path coding, no exception path coding (the human, 2026-12-01:
+  "Currently we do happy path coding, assuming nothing goes wrong. We
+  do best effort consistency, but no 'exception path' coding"; the
+  commits not yet a transaction, `known-issues`). What is out of a
+  step's scope is flagged, untested, a known issue, not designed for
+  (the human, 2026-12-01: "Flag these things as untested, known issue,
+  .. etc. We are not making changes to a working system, we are trying
+  to make it work").
 - **Knowledge stays with its concern**: a part knows only what its
   concern needs.
 - **What is there is used as it is**: something new is made only where
@@ -316,12 +324,14 @@ then regularly run larger tests with main commit at the end"):
   more packages, their rings and the modules they carry, never written
   by hand; the packages given are the caller's, what state they are in
   not the rig's. In stages, each only when the one before passed, the
-  cheapest that can fail first: the checks over the scope and the own
-  tests of its modules changed since the step's branch point
-  ("Branches"), seconds (the human, 2026-12-01: "make the changes to
-  the rig"); every bundle of the scope made, then the scope's packages
-  changed pre-released (a package's deployed test runs the others'
-  bundles: none runs against one not yet rebuilt); the rest of the scope
+  cheapest that can fail first: the checks over the scope, every
+  bundle of the scope made, then the own tests of its modules changed
+  since the step's branch point ("Branches") (the human, 2026-12-01:
+  "make the changes to the rig"; the bundles before the modules' tests,
+  2026-12-02: "ok, rig fix first": a module's own test may start a
+  package from `sources/`, and a package's deployed test runs the
+  others' bundles, so none runs against one not yet rebuilt); the
+  scope's packages changed pre-released; the rest of the scope
   pre-released, and a deploy test: an install made
   from scratch on a sources folder of its own, holding the scope and
   what the install needs to come up (the app, the boot and its
