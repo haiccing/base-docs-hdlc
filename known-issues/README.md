@@ -42,6 +42,47 @@ the path not built is the rule's and the vision's, not an issue.
   after a restart, a boot hook line that sends a command on, a file in
   an inbox folder that does not read, a record not shaped as a request.
 
+- **A request's commits are checkpoints, not a transaction** (the
+  human, 2026-12-01: "we have not yet worked on 'transaction commits',
+  currently we commit for checkpoint reasons and that may break
+  consistency when failures occur. That is a known issue and we should
+  not try to deal with it here"): what an action commits on the way is
+  kept at once, and what an internal handler writes (the `avro` layer,
+  `exec.runtime.link`, a link's structure) is committed outside the
+  request altogether; a request that fails after one is undone only in
+  part, so the mrepo can be left inconsistent (a link's folder and index
+  entry without its variant, or the reverse). Consistency is best
+  effort, the happy path built; affects every action that commits more
+  than once or calls an internal handler (`boot/deploy`,
+  `boot/redeploy`, `boot/teardown`).
+- **`boot/redeploy` reads in one execution what it changed** (seen in
+  the links step's design, 2026-12-01; `mrepo-base-boot`, `redeploy`;
+  the human, 2026-12-01: "redeploy is not in scope, and redeploy means
+  teardown, means all removed. Flag these things as untested, known
+  issue"; "if redeploy breaks then redeploy is badly implemented, not
+  that other implementation should change"): it runs a teardown and
+  then a deploy in one execution, and the deploy reads the position the
+  teardown changed. XPath reads an mrepo's structure (the variants,
+  and with the links step the shortcuts, in the `avro` layer) once an
+  execution, by design (`mrepo-base-xpath`, `query`), so the deploy can
+  read a link torn down as still there. Latent (2026-12-02, the links
+  step's closing review; the node-structure step, 2026-12-02): the
+  deploy reads the structure only where its position's folder is still
+  there (`child.js`; a position is a folder, kept by `.keep`), and the
+  teardown has removed it, so redeploy passes (the boot test, the boot
+  module's tests); it would show where a folder were left at the
+  position. Were it to show, redeploy leaves the tests' surface,
+  flagged, untested (the human, 2026-12-02: "(a), flag redeploy as
+  known issue"), and is fixed in its own right when taken up. A
+  teardown and a deploy as two requests are not affected.
+- **Structure is registered and read for `main` only** (2026-12-02;
+  `mrepo-base-xpath`, `query`, `linkAt`; the human: "we need structure
+  registration and such for other layers as well"; "You leave the rules
+  as they are - known issues"): the walk recognises a link (its variant
+  `link`, its shortcut) only at a position in `main`, and a node's
+  structure is registered for `main`'s positions only, though the
+  `avro` layer keys structure by position across every layer. Affects
+  a link or a node's kind in any other layer: not recognised.
 - **A runtime's own errors are discarded** (seen 2026-11-29): said on
   stderr (`mrepo-base-runtime`), which its start sends to nothing
   (`mrepo-base-runtime`, `start`; a package's program the same); only a stall is kept, beside the mrepo
@@ -67,7 +108,12 @@ the path not built is the rule's and the vision's, not an issue.
   alone, `--force`): more often under load, the cause still unknown. Seen at a
   boot too (2026-12-01, an install by hand from the full sources: the
   boot hook's registry deploy, "Failed, nothing of it kept", the
-  commission failed; the second install booted). A failure that says nothing is itself one
+  commission failed; the second install booted). Seen again
+  (2026-12-02, the node-structure step's rig, stage 1, the boot
+  component's `/test/boot`): its case of a type file that is no
+  contract failed at "and why, to the type file" (the boot failed at
+  the registry's deploy as expected, its reason not the registry's
+  load); the same content passed alone (`--force`). A failure that says nothing is itself one
   ("Single concern": a failure says why).
 - **A command from outside can be taken in before an mrepo's
   commission is finished** (2026-11-27; every mrepo with a `commission`
@@ -164,7 +210,9 @@ the path not built is the rule's and the vision's, not an issue.
   runtime's pass that fails before (`failed`) drops what it held, so
   those queries are in no record. The request's own log still has its
   `batch` entries at `verbose`. More at stake since the readers switched
-  over (2026-12-01): every action-side read is a record.
+  over (2026-12-01): every action-side read is a record; since the
+  links step (2026-12-02), the deploy's and the teardown's reads and
+  every `goto`'s too.
 - **The registry link's variant is laid in every mrepo, the registry's
   too** (2026-11-30; `base-package-runtime`, `mrepo/avro/variants/avro/registry/link.json`),
   as the service state's is: the schema registry has no registry link,
@@ -176,13 +224,26 @@ the path not built is the rule's and the vision's, not an issue.
   streaming folder, `mrepo-base-request` offering none of them; no
   export is kept for parked code): `mrepo-base-howto` (`nameOf`),
   `splectral-server` (`nameOf`), `mrepo-base-container` (`linkPath`,
-  gone with the link a file) import names that are no longer there, so their packages'
+  gone with the link a file), and, since the links step (2026-12-02),
+  those that imported `shortcutOf`, `shortcutsAt`, `SHORTCUTS` (now the
+  `avro` layer's folder), `linked`, `links`, `relink` from
+  `mrepo-base-xpath` (`mrepo-base-crud`, `mrepo-base-swarm`,
+  `mrepo-base-container`, `splectral-server`), import names that are
+  no longer there, so their packages'
   bundles built from today's modules do not load (the how-to, SPLectral
   and container packages, the workbench and the components that carry
   them); and parked code reads the forms of before
   (`/packages/manifest.json`, `/protocols/<name>.json`,
   `/links/<key>.json`: `mrepo-base-crud`, the container replica,
-  `splectral-server`). Each stays at its last release until it is
+  `splectral-server`; a node's hidden `.shortcuts.json`, a link's key:
+  `mrepo-base-crud`, `mrepo-base-swarm`, `mrepo-base-container`; since
+  the node-structure step (2026-12-02), a node's kind written in its
+  document, `{"kind":"swarm"}`, `{"kind":"howtos"}`, read now as the
+  variant at its position: `mrepo-base-crud`, `mrepo-base-swarm`, the
+  how-to packages, and the how-tos that make a kind with `crud/create`
+  (`base-package-boot`'s `swarm-peer`, `howtos-node`; the examples in
+  `base-docs-package`'s `howto/continuation-script` and
+  `base-package-haicc`'s `howto/script` and `howto/hop`)). Each stays at its last release until it is
   brought over; the code check reads the how-to script by its reader
   alone (`tools/code-check.js`).
 - **Parked packages lay the registry link of before** (2026-11-30):
