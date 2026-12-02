@@ -1,8 +1,8 @@
 {
   "package": "haiccing/base-docs-hdlc",
-  "content": "ceb80c6b9660b4174c5d7c3285b7356a4fc6a21ad5d1add75dc454798304678f",
+  "content": "e94f1cf1cfc7c3edacdfb9105d570b2140b8ec2ceab95273690795f546d06dcc",
   "bare": "v1.36.0",
-  "date": "2026-12-02T07:31:50.427Z",
+  "date": "2026-12-02T12:05:30.976Z",
   "set": "full",
   "ok": true,
   "units": [
@@ -101,12 +101,12 @@
       "unit": "/test/modules/pear-full-square/mycelium-avro",
       "ok": true,
       "tests": {
-        "passed": 11,
-        "total": 11
+        "passed": 12,
+        "total": 12
       },
       "asserts": {
-        "passed": 86,
-        "total": 86
+        "passed": 91,
+        "total": 91
       },
       "failures": []
     },
@@ -157,8 +157,8 @@
         "total": 22
       },
       "asserts": {
-        "passed": 217,
-        "total": 217
+        "passed": 215,
+        "total": 215
       },
       "failures": []
     },
