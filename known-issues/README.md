@@ -227,25 +227,35 @@ the path not built is the rule's and the vision's, not an issue.
   gone with the link a file), and, since the links step (2026-12-02),
   those that imported `shortcutOf`, `shortcutsAt`, `SHORTCUTS` (now the
   `avro` layer's folder), `linked`, `links`, `relink` from
-  `mrepo-base-xpath` (`mrepo-base-crud`, `mrepo-base-swarm`,
-  `mrepo-base-container`, `splectral-server`), import names that are
+  `mrepo-base-xpath` (`mrepo-base-swarm`, `mrepo-base-container`,
+  `splectral-server`), import names that are
   no longer there, so their packages'
   bundles built from today's modules do not load (the how-to, SPLectral
   and container packages, the workbench and the components that carry
   them); and parked code reads the forms of before
   (`/packages/manifest.json`, `/protocols/<name>.json`,
-  `/links/<key>.json`: `mrepo-base-crud`, the container replica,
-  `splectral-server`; a node's hidden `.shortcuts.json`, a link's key:
-  `mrepo-base-crud`, `mrepo-base-swarm`, `mrepo-base-container`; since
+  `/links/<key>.json`: the container replica, `splectral-server`; a
+  node's hidden `.shortcuts.json`, a link's key: `mrepo-base-swarm`,
+  `mrepo-base-container`; since
   the node-structure step (2026-12-02), a node's kind written in its
   document, `{"kind":"swarm"}`, `{"kind":"howtos"}`, read now as the
-  variant at its position: `mrepo-base-crud`, `mrepo-base-swarm`, the
-  how-to packages, and the how-tos that make a kind with `crud/create`
-  (`base-package-boot`'s `swarm-peer`, `howtos-node`; the examples in
-  `base-docs-package`'s `howto/continuation-script` and
-  `base-package-haicc`'s `howto/script` and `howto/hop`)). Each stays at its last release until it is
+  variant at its position: `mrepo-base-swarm`, the how-to packages;
+  and the how-tos that make a node or a kind with `crud/create`, which
+  since crud was brought over (2026-12-02) adds a record to a topic
+  that exists and makes no node (`base-package-boot`'s `swarm-peer`,
+  `howtos-node`; the examples in `base-docs-package`'s
+  `howto/continuation-script` and `base-package-haicc`'s `howto/script`
+  and `howto/hop`)). Each stays at its last release until it is
   brought over; the code check reads the how-to script by its reader
   alone (`tools/code-check.js`).
+- **A node with a kind and data: one variant a position** (found
+  2026-12-02, bringing crud over; for the structure discussion): the
+  documentation has a node's kind as the
+  variant at its position (a swarm's, `haiccing/base-package-swarm/swarm`)
+  and a node's data as a topic in its folder, a topic known by its
+  variant, a record type (`<type>/record`); one position has one
+  variant, so a node with both is not expressed. Today none has both:
+  crud adds to topics that have no kind.
 - **Parked packages lay the registry link of before** (2026-11-30):
   the packages that define a parked mrepo (the haicc, peer and docs
   components, the workbench, `base-package-splectral`,
