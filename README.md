@@ -315,16 +315,27 @@ then regularly run larger tests with main commit at the end"):
   "Tooling": `scope.js`, `ring-test.js`): the scope computed from one or
   more packages, their rings and the modules they carry, never written
   by hand; the packages given are the caller's, what state they are in
-  not the rig's. In stages, each only when the one before passed: the
-  scope's packages changed since the step's branch point ("Branches")
-  pre-released, the cheapest that can fail first; the rest of the scope
-  pre-released, the checks over it, and a deploy test: an install made
+  not the rig's. In stages, each only when the one before passed, the
+  cheapest that can fail first: the checks over the scope and the own
+  tests of its modules changed since the step's branch point
+  ("Branches"), seconds (the human, 2026-12-01: "make the changes to
+  the rig"); every bundle of the scope made, then the scope's packages
+  changed pre-released (a package's deployed test runs the others'
+  bundles: none runs against one not yet rebuilt); the rest of the scope
+  pre-released, and a deploy test: an install made
   from scratch on a sources folder of its own, holding the scope and
   what the install needs to come up (the app, the boot and its
   fixtures: support only, not tested), its rings deployed and their
   validation tests run where they run, torn down; with `--dependents`
   (the overnight run's), the same over the packages that depend on
   them.
+  **A step's inputs from its change** (the human, 2026-12-01: "Do you
+  evaluate the scope at step?"): at a step's start and as it is built,
+  `scope.js --changed` names the packages whose own files changed since
+  the branch point and the modules changed, with each changed module's
+  principal (`base-docs-package`, `principal`: the one package it is
+  implemented for), and their scope: the packages given to the rig
+  follow from the change, not from memory.
 - **Develop on the smallest package ring** (the human, 2026-11-30: "We
   should do this from now on: development using the minimum ring of
   packages (each package has a dependency list)"; "when doing xpath
@@ -677,7 +688,11 @@ prints one line of JSON a result, so another can use it.
   `code-check.js`); `lib/scope.js` refuses them in a scope.
 - `scope.js <org>/<package>...`: a test's scope, the packages given
   with the packages in their lists, one level, and the modules they
-  carry (`lib/scope.js`; our modules by name, `lib/ours.js`).
+  carry (`lib/scope.js`; our modules by name, `lib/ours.js`);
+  `scope.js --changed [--from=<branch>]`: a step's inputs from its
+  change, the packages whose own files changed since the branch point
+  (not their modules' copies, reports, dispatcher), each changed
+  module's principal, and the modules changed, then their scope.
 - `ring-test.js <org>/<package>... [--from=<branch>] [--dependents]
   [--force]`: the test rig over that scope ("Validation"); what changed
   against the branch point with `--from` (default `execute/next`; a
