@@ -3,10 +3,8 @@
 Issues known: odd behaviour and bugs, kept in one place so none is lost.
 
 A known issue is an issue, odd behaviour or a bug, not work: it may
-never be fixed (the human, 2026-11-29: "known issues is not 'open
-work', they may never be fixed. I think it should be kept in hdlc";
-"a known issue, is 'odd' behaviour or bugs - it is an issue"). What is
-not built yet is its page's own, not an issue here.
+never be fixed. What is not built yet is its page's own, not an issue
+here.
 
 ## Exception patterns
 
@@ -30,24 +28,18 @@ the path not built is the rule's and the vision's, not an issue.
 
 ## Issues
 
-- **Lack of error handling** (the human, 2026-11-29: "what you raise is
-  lack of error handling. If we don't have it yet, do nothing and let
-  the request time out. Put 'lack of error handling' on the known issues
-  list. If possible just complete the request with error inside
-  (escalating the error so to speak)"): where an error has no handling
-  yet, a request waits instead of failing, and nothing times it out yet.
-  Where it is simple, a request is completed failed with the error
-  inside, so the error goes on to whoever waits for it. The cases known
-  are the entries below that wait or hang: a request waiting on a job
-  after a restart, a boot hook line that sends a command on, a file in
-  an inbox folder that does not read, a record not shaped as a request.
+- **Lack of error handling** (2026-11-29): where an error has no
+  handling yet, a request waits instead of failing, and nothing times it
+  out yet. Where it is simple, a request is completed failed with the
+  error inside, so the error goes on to whoever waits for it. The cases
+  known are the entries below that wait or hang: a request waiting on a
+  job after a restart, a boot hook line that sends a command on, a file
+  in an inbox folder that does not read, a record not shaped as a
+  request.
 
-- **A request's commits are checkpoints, not a transaction** (the
-  human, 2026-12-01: "we have not yet worked on 'transaction commits',
-  currently we commit for checkpoint reasons and that may break
-  consistency when failures occur. That is a known issue and we should
-  not try to deal with it here"): what an action commits on the way is
-  kept at once, and what an internal handler writes (the `avro` layer,
+- **A request's commits are checkpoints, not a transaction**
+  (2026-12-01): what an action commits on the way is kept at once, and
+  what an internal handler writes (the `avro` layer,
   `exec.runtime.link`, a link's structure) is committed outside the
   request altogether; a request that fails after one is undone only in
   part, so the mrepo can be left inconsistent (a link's folder and index
@@ -55,74 +47,59 @@ the path not built is the rule's and the vision's, not an issue.
   effort, the happy path built; affects every action that commits more
   than once or calls an internal handler (`boot/deploy`,
   `boot/redeploy`, `boot/teardown`).
-- **`boot/redeploy` reads in one execution what it changed** (seen in
-  the links step's design, 2026-12-01; `mrepo-base-boot`, `redeploy`;
-  the human, 2026-12-01: "redeploy is not in scope, and redeploy means
-  teardown, means all removed. Flag these things as untested, known
-  issue"; "if redeploy breaks then redeploy is badly implemented, not
-  that other implementation should change"): it runs a teardown and
+- **`boot/redeploy` reads in one execution what it changed**
+  (2026-12-01; `mrepo-base-boot`, `redeploy`): it runs a teardown and
   then a deploy in one execution, and the deploy reads the position the
-  teardown changed. XPath reads an mrepo's structure (the variants,
-  and with the links step the shortcuts, in the `avro` layer) once an
-  execution, by design (`mrepo-base-xpath`, `query`), so the deploy can
-  read a link torn down as still there. Latent (2026-12-02, the links
-  step's closing review; the node-structure step, 2026-12-02): the
-  deploy reads the structure only where its position's folder is still
-  there (`child.js`; a position is a folder, kept by `.keep`), and the
-  teardown has removed it, so redeploy passes (the boot test, the boot
-  module's tests); it would show where a folder were left at the
-  position. Were it to show, redeploy leaves the tests' surface,
-  flagged, untested (the human, 2026-12-02: "(a), flag redeploy as
-  known issue"), and is fixed in its own right when taken up. A
-  teardown and a deploy as two requests are not affected.
+  teardown changed. XPath reads an mrepo's structure (the variants and
+  the shortcuts, in the `avro` layer) once an execution, by design
+  (`mrepo-base-xpath`, `query`), so the deploy can read a link torn down
+  as still there. Latent: the deploy reads the structure only where its
+  position's folder is still there (`child.js`; a position is a folder,
+  kept by `.keep`), and the teardown has removed it, so redeploy passes
+  (the boot test, the boot module's tests); it would show where a folder
+  were left at the position. Were it to show, redeploy leaves the tests'
+  surface, flagged, untested, and is fixed in its own right when taken
+  up. A teardown and a deploy as two requests are not affected.
 - **Structure is registered and read for `main` only** (2026-12-02;
-  `mrepo-base-xpath`, `query`, `linkAt`; the human: "we need structure
-  registration and such for other layers as well"; "You leave the rules
-  as they are - known issues"): the walk recognises a link (its variant
-  `link`, its shortcut) only at a position in `main`, and a node's
-  structure is registered for `main`'s positions only, though the
-  `avro` layer keys structure by position across every layer. Affects
-  a link or a node's kind in any other layer: not recognised.
+  `mrepo-base-xpath`, `query`, `linkAt`): the walk recognises a link
+  (its variant `link`, its shortcut) only at a position in `main`, and a
+  node's structure is registered for `main`'s positions only, though the
+  `avro` layer keys structure by position across every layer. Affects a
+  link or a node's kind in any other layer: not recognised.
 - **A runtime's own errors are discarded** (seen 2026-11-29): said on
   stderr (`mrepo-base-runtime`), which its start sends to nothing
-  (`mrepo-base-runtime`, `start`; a package's program the same); only a stall is kept, beside the mrepo
-  (`runtime-stall.json`). No trace of a known error condition outside a
-  request.
+  (`mrepo-base-runtime`, `start`; a package's program the same); only a
+  stall is kept, beside the mrepo (`runtime-stall.json`). No trace of a
+  known error condition outside a request.
 - **The runtime package's deployed test failed once, saying nothing**
-  (2026-11-28, the pre-release of `haiccing/base-package-runtime`,
-  `/test/deployed`): the registry's deploy in the boot hook, "Failed,
-  nothing of it kept"; the rerun passed whole. Seen again (2026-12-01,
-  the cloud session, the runtime ring's first step, `ring-test.js`'s
-  stage 1): the same line, the same assertions; rerun with `--force` on
-  the same content, passed whole. Seen more often since (2026-12-01,
-  the switch-over to logical XPath: two of three full pre-releases),
-  only inside the
-  full set, after its other units ran: the deployed test alone passed
-  whole each time (twice), so a state left by an earlier unit, or the
-  load, is the likelier cause; not looked into further yet. Its failing
-  line, the boot hook's registry deploy, reads the deploying mrepo's
-  manifest through XPath since 2026-12-01 (`boot/deploy` an action): to
-  watch. Seen again with the readers switched over (2026-12-01, the
-  readers step: the registry's deployed test, twice in four full runs,
-  the boot hook's registry deploy failing; the same content passed twice
-  alone, `--force`): more often under load, the cause still unknown. Seen at a
-  boot too (2026-12-01, an install by hand from the full sources: the
-  boot hook's registry deploy, "Failed, nothing of it kept", the
-  commission failed; the second install booted). Seen again
-  (2026-12-02, the node-structure step's rig, stage 1, the boot
-  component's `/test/boot`): its case of a type file that is no
-  contract failed at "and why, to the type file" (the boot failed at
-  the registry's deploy as expected, its reason not the registry's
-  load); the same content passed alone (`--force`). A failure that says nothing is itself one
-  ("Single concern": a failure says why).
-- **A command from outside can be taken in before an mrepo's
-  commission is finished** (2026-11-27; every mrepo with a `commission`
-  hook, at each start of its runtime, `mrepo-base-runtime`): a runtime
-  opens its inbox once its `boot` hook is done, its protocols active by
-  then, and runs its commission after, the inbox open. Not the boot
-  mrepo's case: it has no commission, the registry's deploy is in its
-  `boot` hook. Noted, not changed (the human, 2026-11-27: "take note of
-  it as known issue"). Affects a command that arrives while the
+  (2026-11-28): the registry's deploy in the boot hook, "Failed, nothing
+  of it kept", the same line, the same assertions: in the pre-release of
+  `haiccing/base-package-runtime`, `/test/deployed`, and in
+  `ring-test.js`'s stage 1 on the runtime ring, in the cloud session; in
+  the registry's deployed test; at a boot, an install by hand from the
+  full sources, the commission failed. Its failing line, the boot hook's
+  registry deploy, reads the deploying mrepo's manifest through XPath
+  (`boot/deploy` an action): to watch. In the boot component's
+  `/test/boot`, its case of a type file that is no contract failed at
+  "and why, to the type file" (the boot failed at the registry's deploy
+  as expected, its reason not the registry's load), or `/test/boot`
+  stopped after that same case, no summary reported, nothing said. How
+  often: in full pre-releases, only inside the full set, after its other
+  units ran, two of three runs, the registry's twice in four; the boot
+  component's `/test/boot` twice, once in a rig's stage 1 and once in
+  six runs of the boot's test; more often under load. Each time the same
+  content passed when run again or alone (`--force`), the deployed test
+  alone passing whole each time; at the boot, the second install booted.
+  A state left by an earlier unit, or the load, is the likelier cause;
+  the cause still unknown, not looked into further yet. A failure that
+  says nothing is itself one ("Single concern": a failure says why).
+- **A command from outside can be taken in before an mrepo's commission
+  is finished** (2026-11-27; every mrepo with a `commission` hook, at
+  each start of its runtime, `mrepo-base-runtime`): a runtime opens its
+  inbox once its `boot` hook is done, its protocols active by then, and
+  runs its commission after, the inbox open. Not the boot mrepo's case:
+  it has no commission, the registry's deploy is in its `boot` hook.
+  Noted, not changed. Affects a command that arrives while the
   commission runs: what the commission does is not all done yet.
 - **An apostrophe in a test's title or message breaks its file**: the
   parser of a test run's output; a filter on the output hides it.
@@ -159,116 +136,150 @@ the path not built is the rule's and the vision's, not an issue.
   inside; the folder's commit before it does not. Not seen from a
   sender: `drop` writes whole, renamed into place.
 - **A record with a readable command but not shaped as a request stalls
-  the mrepo, saying nothing** (seen 2026-11-30, in the closing review of
-  the inbox check's removal; `mrepo-base-request`, the intake): the
-  intake admits a record whose value has a command it can read, whatever
-  else it holds; one not shaped as a request then fails every pass,
-  recording nothing, and the mrepo takes nothing more in. Writers into
-  the inbox are trusted (`base-docs-avro`, "Internal is trusted"), and
-  the working set's own writers always write a whole request: not seen
-  from them.
-- **An mrepo's first service state is laid by several packages, the
-  last one counting** (seen 2026-11-30, in a review; the service state
-  topic's first record, `runtime/service-state/first.json`, laid by
-  `base-package-runtime`, `base-package-service` and, once brought
-  over, the packages that define a service-managed mrepo; `mrepo-base-boot`,
-  `lay`, runtime config from the last package only): the same first
-  state in each, so one copy is enough; harmless today. The parked
-  packages that define one (the haicc, peer and docs components, the
-  workbench, `base-package-splectral`, `base-package-howto`) still lay
-  `runtime/service.json`, and get no service state under the new
-  modules until brought over. Its variant,
+  the mrepo, saying nothing** (seen 2026-11-30; `mrepo-base-request`,
+  the intake): the intake admits a record whose value has a command it
+  can read, whatever else it holds; one not shaped as a request then
+  fails every pass, recording nothing, and the mrepo takes nothing more
+  in. Writers into the inbox are trusted (`base-docs-avro`, "Internal is
+  trusted"), and the working set's own writers always write a whole
+  request: not seen from them.
+- **An mrepo's first service state is laid by several packages, the last
+  one counting** (seen 2026-11-30; the service state topic's first
+  record, `runtime/service-state/first.json`, laid by
+  `base-package-runtime`, `base-package-service`, `base-package-crud`,
+  `base-component-docs` and, once brought over, the other packages that
+  define a service-managed mrepo; `mrepo-base-boot`, `lay`, runtime
+  config from the last package only): the same first state in each, so
+  one copy is enough; harmless today. The parked packages that define
+  one (the haicc and peer components, the workbench,
+  `base-package-splectral`) still lay `runtime/service.json`, and get no
+  service state under the new modules until brought over. Its variant,
   `avro/variants/runtime/service-state`, is laid by the runtime package
   in every mrepo, those with no service too (the boot mrepo, the schema
   registry): a variant at a position nothing writes; read through XPath
-  such a position is a topic with no record (2026-12-01, the walk
-  through absent folders), none. Noted for review (the human,
-  2026-11-30: "Put on backlog for review. Known issue").
-- **Pending is read in commit order, as a folder** (seen 2026-11-30, in
-  a review; `mrepo-base-request`, `request`, the queue read by the
-  layer's `arrived()`): `request/pending/default` declares no structure
-  (a folder, no declared constraints), so its requests are taken in the
+  such a position is a topic with no record, none. Noted for review, on
+  the backlog.
+- **Pending is read in commit order, as a folder** (seen 2026-11-30;
+  `mrepo-base-request`, `request`, the queue read by the layer's
+  `arrived()`): `request/pending/default` declares no structure (a
+  folder, no declared constraints), so its requests are taken in the
   order the layer's commits added them, not by an order a declaration
   says; the same order today, one writer and one commit a request.
 - **An XPath query over a topic reads all its records, not its latest**
-  (2026-11-30, the variants' second step; `mrepo-base-xpath`, `query`):
-  a document topic (the links' index, the active protocols, the types
-  held) is a folder of records, each the whole document as it was; a
-  query over it (`links */value/links[uri='local/host']`) selects from
-  every record, so a link removed since is still found in an earlier
-  one. The code reads the latest (`mycelium-topic-folder`'s `latest`);
-  a query reads the latest when the logical XPath reads variants (not
-  built). Affects an mrepo's own lookups by query. In part resolved
-  (2026-12-01, the switch-over to logical XPath): a topic is read logically by its variant,
-  flat or bucketed, from the latest back, so `take(1)` there is its
-  latest; the actions' readers take the latest so (2026-12-01,
-  `latestOf`); a filter over its records still selects from every
-  record.
+  (2026-11-30; `mrepo-base-xpath`, `query`): a document topic (the
+  links' index, the active protocols, the types held) is a folder of
+  records, each the whole document as it was. A topic is read logically
+  by its variant, flat or bucketed, from the latest back, so `take(1)`
+  there is its latest; the code reads the latest
+  (`mycelium-topic-folder`'s `latest`), and the actions' readers take
+  the latest so (`latestOf`); a filter over its records still selects
+  from every record (`links */value/links[uri='local/host']`), so a link
+  removed since is still found in an earlier one. Affects an mrepo's own
+  lookups by query.
 - **A pass that fails loses the XPath log of the requests in it**
-  (2026-12-01; `mrepo-base-execute`, the XPath log): an execution
-  writes its request's completed `XPathRequest`s as the request ends; a
+  (2026-12-01; `mrepo-base-execute`, the XPath log): an execution writes
+  its request's completed `XPathRequest`s as the request ends; a
   runtime's pass that fails before (`failed`) drops what it held, so
   those queries are in no record. The request's own log still has its
-  `batch` entries at `verbose`. More at stake since the readers switched
-  over (2026-12-01): every action-side read is a record; since the
-  links step (2026-12-02), the deploy's and the teardown's reads and
-  every `goto`'s too.
+  `batch` entries at `verbose`. At stake: every action-side read is a
+  record, the deploy's and the teardown's reads and every `goto`'s too.
 - **The registry link's variant is laid in every mrepo, the registry's
-  too** (2026-11-30; `base-package-runtime`, `mrepo/avro/variants/avro/registry/link.json`),
-  as the service state's is: the schema registry has no registry link,
-  so its variant names a topic nothing writes there. Harmless: read
-  through XPath such a position is a topic with no record (2026-12-01,
-  the walk through absent folders), none.
-- **Parked code imports what moved or went** (2026-11-30, the variants'
-  second step; `mycelium-topic-folder` took the record helpers and the
-  streaming folder, `mrepo-base-request` offering none of them; no
-  export is kept for parked code): `mrepo-base-howto` (`nameOf`),
-  `splectral-server` (`nameOf`), `mrepo-base-container` (`linkPath`,
-  gone with the link a file), and, since the links step (2026-12-02),
+  too** (2026-11-30; `base-package-runtime`,
+  `mrepo/avro/variants/avro/registry/link.json`), as the service state's
+  is: the schema registry has no registry link, so its variant names a
+  topic nothing writes there. Harmless: read through XPath such a
+  position is a topic with no record, none.
+- **Parked code imports what moved or went** (2026-11-30;
+  `mycelium-topic-folder` took the record helpers and the streaming
+  folder, `mrepo-base-request` offering none of them; no export is kept
+  for parked code): `splectral-server` (`nameOf`),
+  `mrepo-base-container` (`linkPath`, gone with the link a file), and
   those that imported `shortcutOf`, `shortcutsAt`, `SHORTCUTS` (now the
   `avro` layer's folder), `linked`, `links`, `relink` from
   `mrepo-base-xpath` (`mrepo-base-swarm`, `mrepo-base-container`,
-  `splectral-server`), import names that are
-  no longer there, so their packages'
-  bundles built from today's modules do not load (the how-to, SPLectral
-  and container packages, the workbench and the components that carry
-  them); and parked code reads the forms of before
+  `splectral-server`), import names that are no longer there, so their
+  packages' bundles built from today's modules do not load (the how-to,
+  SPLectral and container packages, the workbench and the components
+  that carry them); and parked code reads the forms of before
   (`/packages/manifest.json`, `/protocols/<name>.json`,
   `/links/<key>.json`: the container replica, `splectral-server`; a
   node's hidden `.shortcuts.json`, a link's key: `mrepo-base-swarm`,
-  `mrepo-base-container`; since
-  the node-structure step (2026-12-02), a node's kind written in its
-  document, `{"kind":"swarm"}`, `{"kind":"howtos"}`, read now as the
-  variant at its position: `mrepo-base-swarm`, the how-to packages;
-  and the how-tos that make a node or a kind with `crud/create`, which
-  since crud was brought over (2026-12-02) adds a record to a topic
-  that exists and makes no node (`base-package-boot`'s `swarm-peer`,
-  `howtos-node`; the examples in `base-docs-package`'s
-  `howto/continuation-script` and `base-package-haicc`'s `howto/script`
-  and `howto/hop`)). Each stays at its last release until it is
-  brought over; the code check reads the how-to script by its reader
-  alone (`tools/code-check.js`).
+  `mrepo-base-container`; a node's kind written in its document,
+  `{"kind":"swarm"}`, `{"kind":"howtos"}`, read now as the variant at
+  its position: `mrepo-base-swarm`; and the how-tos that make a node or
+  a kind with `crud/create`, which adds a record to a topic that exists
+  and makes no node (`base-package-boot`'s `swarm-peer`, `howtos-node`;
+  the examples in `base-docs-package`'s `howto/continuation-script` and
+  `base-package-haicc`'s `howto/script` and `howto/hop`)). Each stays at
+  its last release until it is brought over. The how-to runner is
+  brought over (`howto`, stage 1): the code check reads every active
+  how-to's script with its `parse` (`tools/code-check.js`); `howtos.sh`
+  runs those a scene child can hold and skips the others, each with why
+  (a parked package named, `howtos-node` and the two needing the
+  install's own boot mrepo with stage 2, crud's `notes` with no package
+  laying `notes`).
 - **A node with a kind and data: one variant a position** (found
-  2026-12-02, bringing crud over; for the structure discussion): the
-  documentation has a node's kind as the
-  variant at its position (a swarm's, `haiccing/base-package-swarm/swarm`)
-  and a node's data as a topic in its folder, a topic known by its
-  variant, a record type (`<type>/record`); one position has one
-  variant, so a node with both is not expressed. Today none has both:
-  crud adds to topics that have no kind.
+  2026-12-02; for the structure discussion): the documentation has a
+  node's kind as the variant at its position (a swarm's,
+  `haiccing/base-package-swarm/swarm`) and a node's data as a topic in
+  its folder, a topic known by its variant, a record type
+  (`<type>/record`); one position has one variant, so a node with both
+  is not expressed. Today none has both: crud adds to topics that have
+  no kind.
 - **Parked packages lay the registry link of before** (2026-11-30):
-  the packages that define a parked mrepo (the haicc, peer and docs
-  components, the workbench, `base-package-splectral`,
-  `base-package-howto`, ...) lay `mrepo/avro/registry/link.json`, not
+  the packages that define a parked mrepo (the haicc and peer
+  components, the workbench, `base-package-splectral`, ...) lay
+  `mrepo/avro/registry/link.json`, not
   the laid record `avro/registry/link/first.json`, and no links' index:
   under today's modules their mrepos have no registry link (a type not
   held cannot be requested there) and an empty links' index until a
   deploy adds to it.
-- **`mycelium-container-document`'s `documents` is misnamed** (2026-11-30):
-  the module keeps a folder of documents, a file each, not a container
-  document (a document that contains records); it is to be moved when
-  its users (`mrepo-base-request`'s side queues, `mycelium-value-avro`,
-  `splectral-server`) are brought over.
+- **Some packages do not come up whole deployed alone** (2026-11-30):
+  `base-package-service` has no commission, so `initialise`, where its
+  info is extracted, does not run; `base-package-warm-boot`'s list holds
+  no info package; deployed on their own, the generic `info-in-situ`
+  test fails for both, against "A package is deployed on its own and
+  tested there" ("Validation"). A package with no list
+  (`base-package-info`, `-protocol`, `-boot`, `-haicc`) is its ring
+  itself. Until resolved, such a package is tested through the ring that
+  holds it (the service package through the runtime's).
+- **The install's sources read in three places** (2026-12-02):
+  `mrepo-base-request`'s `sourcesOf` and `available` (`lib/sources.js`),
+  which `info/extract` uses, and the how-to runner, finding a how-to's
+  script; the boot's own (`mrepo-base-boot`, `fetch`, `available`) and
+  the registry's (`mrepo-base-avro-registry`, `internal/store`), the
+  same reading, each its copy, against "Single concern" ("never copied
+  by hand"): folded onto the one helper later.
+- **A how-to's scene children share the namespace `local`** (2026-12-03,
+  `howto`): a child's unique URI is its parent's namespace and its name,
+  the scene's children too (`local/docs`); a how-to deploying a name an
+  mrepo of the install has already is refused, `in the way`. None of
+  today's does; a namespace a how-to's own (each how-to an install under
+  its unique URI) comes with stage 2.
+- **A runner runs one how-to at a time, not enforced** (2026-12-03,
+  `howto`): two `howto/run` requests at one runner both wait, and the
+  second's reset tears down the first's scene in mid-run; a run failing
+  after its reset leaves another how-to's stepping on a scene that is
+  gone (its failed record not counted). Outside the happy path: one at a
+  time, as `howtos.sh` runs them.
+- **A reset tears down whatever is linked below the scene** (2026-12-03,
+  `howto`): what `haicc/mrepos` lists below it goes, deployed by a line
+  or not; and below an mrepo whose runtime died nothing is reachable, so
+  what it deployed is left, its folders and its runtimes (the scene
+  itself torn down all the same). None of today's how-tos links an mrepo
+  it did not deploy.
+- **Help fails where the URI does not resolve** (2026-12-03, help's
+  stage 2): `help/annotate` reads the position through `exec.xpath`, as
+  the command would; a URI the query refuses (a filter it does not
+  take) fails the help request, the command's own explanation with it,
+  where the command would fail the same way. Affects `--flags help` and
+  `help <URI>` on such a URI only.
+- **`mycelium-container-document`'s `documents` is misnamed**
+  (2026-11-30): the module keeps a folder of documents, a file each, not
+  a container document (a document that contains records); the module is
+  to be removed with its users (`mrepo-base-request`'s side queues,
+  `mycelium-value-avro`, `splectral-server`) in SPLectral's stage 1 (not
+  built).
 - **A request's elapsed time can be negative** (seen 2026-11-30, once,
   in the local run of `b7d3f00`, `base-component-avro-registry`'s
   pre-release; `mrepo-base-execute`, `processing.metrics.ms`,
