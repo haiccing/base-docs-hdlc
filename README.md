@@ -49,6 +49,17 @@ In engineering terms; each says where it is built.
   `parent`'s number its parent's execution branch, which holds the rest;
   across a link as here, no look-up (`base-docs-package`,
   `mrepo/request`).
+- **Self-containment's kinds**: package self-containment, at build
+  time, the package format's; at runtime, deployment self-containment
+  and install self-containment.
+- **Deployment self-containment**: an mrepo as deployed carries what it
+  needs; in development, its focus is implementation changes. In part:
+  a deployment's packages linked from its list, its info extracted from
+  their pages.
+- **Install self-containment**: an install stands on its own; the
+  development platform's would include all the tools and fixtures. In
+  part: an install deploys from its sources only ("Air-gapped, from
+  self-containment").
 - **A test reads execution data**: execution records; a separate reading
   gives a verdict, a narrative or a diagnosis. In part: the test
   reports.
@@ -139,10 +150,10 @@ Each made when the work needs it, its mission one sentence.
   step, a role. A part that grows a second concern is split by concern.
 - **One concern, one place**: implemented once, in a module of its own,
   used by the modules that need it, never copied by hand.
-- **Shared in development, copied into packages**: a package carries a
-  copy of every module it needs, is tested and sealed, and runs on its
-  own copies. Packages share nothing at run time; a package is replaced
-  as a whole.
+- **Shared in development, copied into packages**: a module is shared in
+  development and copied into each package that needs it, sealed in its
+  bundle (package self-containment); packages share nothing at run time;
+  a package is replaced as a whole.
 - **Validation at the boundary**: input is validated once, where it
   enters, by the one validator for its kind; inside, the happy path. A
   failure stops the work and says why.
@@ -344,25 +355,24 @@ closed by a larger test, `main` committed at the end:
 - **A test has its surface defined**: before a test is asked for, what
   it covers is written down: the packages and modules in it, what is
   left out and why, what is run, what passing means. It follows from
-  what changed and from what is self-contained: a change to a package is
-  tested in that package's ring, not in every package there is. A prompt
-  for the larger test carries its surface: the packages given to the
+  what changed and from package self-containment: a change to a package
+  is tested in that package's ring, not in every package there is. A
+  prompt for the larger test carries its surface: the packages given to the
   rig, the branch it compares with, `--dependents` or not, the scope
   `scope.js` gives, what is out and why, what passing means; one without
   it is not ready to be handed over.
 - **Package-scoped changes, tested on the package's footprint**: a
-  change is made for a package, each its own commit, and tested where it
-  is exercised: the rig on that package, its ring's pre-releases
-  (rebuilt, the `full` set run from the bundle, the modules' own tests
+  change is made for a package and tested where it is exercised: the
+  rig on that package, its ring's pre-releases (rebuilt, the `full` set
+  run from the bundle, the modules' own tests
   among it, the report written into `test-reports/` and committed with
   it) and its deploy test; a small edit, its modules' own tests or that
   package's pre-release alone; documentation alone, the READMEs' check.
-  A package runs self-contained, its own copy of every module it
-  carries: a module tested in the ring it is about is tested, its copies
-  in the packages outside the ring the same code, brought up at the next
-  build and tested by the overnight run (`--dependents`, compared with
-  `main`, the last state the long test passed); a release built from a
-  tested change stays valid.
+  With package self-containment, a module tested in the ring it is
+  about is tested, its copies in the packages outside the ring the same
+  code, brought up at the next build and tested by the overnight run
+  (`--dependents`, compared with `main`, the last state the long test
+  passed); a release built from a tested change stays valid.
 - **A batch makes up a local build and test unit**: changes are batched
   up, a step of a design or a substantial piece of it, its closing cold
   review gone through, then handed to the local agent as one commit of
@@ -503,14 +513,14 @@ How the packages are brought to schemas, while it lasts; the design:
   plain-merged into its repository; a package's folder written over its
   repository's `main`. When the human asks, or at a milestone agreed
   with them: not after every change.
-- **A package is self-contained, and so is everything done with it**: it
-  carries its own copy of every module it uses, so it is built, tested,
-  pushed and released on its own, from the commit it was tested at. A
-  package that passed its test surface is released whatever state the
-  others are in: nothing waits for the rest, there is no release of
-  everything at once. The organisation's manifest holds this: each
-  package's entry names the commit its bundle came from, so a manifest
-  lists newly released packages beside those of an earlier release.
+- **Everything done with a package, done on its own**: from package
+  self-containment, a package is built, tested, pushed and released on
+  its own, from the commit it was tested at. A package that passed its
+  test surface is released whatever state the others are in: nothing
+  waits for the rest, there is no release of everything at once. The
+  organisation's manifest holds this: each package's entry names the
+  commit its bundle came from, so a manifest lists newly released
+  packages beside those of an earlier release.
 - **New repositories are created by a person.**
 - **Deploy and teardown, no upgrade in place**: what changes how things
   are placed or stored comes with a new deploy after a teardown; an

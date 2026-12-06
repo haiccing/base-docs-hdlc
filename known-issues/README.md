@@ -243,13 +243,15 @@ the path not built is the rule's and the vision's, not an issue.
   (`base-package-info`, `-protocol`, `-boot`, `-haicc`) is its ring
   itself. Until resolved, such a package is tested through the ring that
   holds it (the service package through the runtime's).
-- **The install's sources read in three places** (2026-12-02):
-  `mrepo-base-request`'s `sourcesOf` and `available` (`lib/sources.js`),
-  which `info/extract` uses, and the how-to runner, finding a how-to's
-  script; the boot's own (`mrepo-base-boot`, `fetch`, `available`) and
-  the registry's (`mrepo-base-avro-registry`, `internal/store`), the
-  same reading, each its copy, against "Single concern" ("never copied
-  by hand"): folded onto the one helper later.
+- **The install's sources read in four places** (2026-12-02; the fourth
+  2026-12-06): `mrepo-base-request`'s `sourcesOf` and `available`
+  (`lib/sources.js`), which `info/extract` uses, and the how-to runner,
+  finding a how-to's script; the boot's own (`mrepo-base-boot`, `fetch`,
+  `available`); the registry's (`mrepo-base-avro-registry`,
+  `internal/store`); and the minimal boot's (`base-boot-boot`,
+  `deploy`), `<work>/sources/` found by position: the same reading, each
+  its copy, against "Single concern" ("never copied by hand"): folded
+  onto the one helper later.
 - **A how-to's scene children share the namespace `local`** (2026-12-03,
   `howto`): a child's unique URI is its parent's namespace and its name,
   the scene's children too (`local/docs`); a how-to deploying a name an
