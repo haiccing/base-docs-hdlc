@@ -1,6 +1,6 @@
 # known-issues
 
-Issues known: odd behaviour and bugs, kept in one place so none is lost.
+Issues known that belong to no single package: odd behaviour and bugs, kept here so none is lost.
 
 A known issue is an issue, odd behaviour or a bug, not work: it may
 never be fixed. What is not built yet is its page's own, not an issue
@@ -10,7 +10,8 @@ here.
 
 An exception pattern with no execution path yet is handled by
 `base-docs-hdlc`'s rule, "Single concern", "An exception path never
-holds the work up": it goes here, its trace where there is one. The
+holds the work up": it goes here where it belongs to no single package,
+its trace where there is one. The
 issue is the behaviour that results (a request waits, saying nothing);
 the path not built is the rule's and the vision's, not an issue.
 
@@ -18,8 +19,9 @@ the path not built is the rule's and the vision's, not an issue.
 
 - **An entry**: what it is; where it shows, and since when; what it
   affects.
-- **Once**: an issue is said here; another page that needs it points
-  here, a line.
+- **Once**: an issue is said in one place: a package's or a module's in
+  its `pending` (its `package.json`), one that belongs to no single
+  package here; another page that needs it points there, a line.
 - **Kept current**: a step that touches an entry says so in its plan;
   an entry fixed is removed (the history is git's); one seen again is
   updated, not added twice.
@@ -141,7 +143,7 @@ the path not built is the rule's and the vision's, not an issue.
   can read, whatever else it holds; one not shaped as a request then
   fails every pass, recording nothing, and the mrepo takes nothing more
   in. Writers into the inbox are trusted (`base-docs-avro`, "Internal is
-  trusted"), and the working set's own writers always write a whole
+  trusted"), and the active packages' own writers always write a whole
   request: not seen from them.
 - **An mrepo's first service state is laid by several packages, the last
   one counting** (seen 2026-11-30; the service state topic's first
@@ -150,8 +152,8 @@ the path not built is the rule's and the vision's, not an issue.
   `base-component-docs` and, once brought over, the other packages that
   define a service-managed mrepo; `mrepo-base-boot`, `lay`, runtime
   config from the last package only): the same first state in each, so
-  one copy is enough; harmless today. The parked packages that define
-  one (the haicc and peer components, the workbench,
+  one copy is enough; harmless today. Some released packages that
+  define one (the haicc and peer components, the workbench,
   `base-package-splectral`) still lay `runtime/service.json`, and get no
   service state under the new modules until brought over. Its variant,
   `avro/variants/runtime/service-state`, is laid by the runtime package
@@ -189,10 +191,10 @@ the path not built is the rule's and the vision's, not an issue.
   is: the schema registry has no registry link, so its variant names a
   topic nothing writes there. Harmless: read through XPath such a
   position is a topic with no record, none.
-- **Parked code imports what moved or went** (2026-11-30;
+- **Released code imports what moved or went** (2026-11-30;
   `mycelium-topic-folder` took the record helpers and the streaming
   folder, `mrepo-base-request` offering none of them; no export is kept
-  for parked code): `splectral-server` (`nameOf`),
+  for released code): `splectral-server` (`nameOf`),
   `mrepo-base-container` (`linkPath`, gone with the link a file), and
   those that imported `shortcutOf`, `shortcutsAt`, `SHORTCUTS` (now the
   `avro` layer's folder), `linked`, `links`, `relink` from
@@ -200,7 +202,7 @@ the path not built is the rule's and the vision's, not an issue.
   `splectral-server`), import names that are no longer there, so their
   packages' bundles built from today's modules do not load (the how-to,
   SPLectral and container packages, the workbench and the components
-  that carry them); and parked code reads the forms of before
+  that carry them); and released code reads the forms of before
   (`/packages/manifest.json`, `/protocols/<name>.json`,
   `/links/<key>.json`: the container replica, `splectral-server`; a
   node's hidden `.shortcuts.json`, a link's key: `mrepo-base-swarm`,
@@ -211,13 +213,29 @@ the path not built is the rule's and the vision's, not an issue.
   and makes no node (`base-package-boot`'s `swarm-peer`, `howtos-node`;
   the examples in `base-docs-package`'s `howto/continuation-script` and
   `base-package-haicc`'s `howto/script` and `howto/hop`)). Each stays at
-  its last release until it is brought over. The how-to runner is
-  brought over (`howto`, stage 1): the code check reads every active
-  how-to's script with its `parse` (`tools/code-check.js`); `howtos.sh`
-  runs those a scene child can hold and skips the others, each with why
-  (a parked package named, `howtos-node` and the two needing the
-  install's own boot mrepo with stage 2, crud's `notes` with no package
-  laying `notes`).
+  its last release until it is brought over. The code check reads with
+  the runner's `parse` the how-to scripts of the active packages, of the
+  template and of the packages given (`tools/code-check.js`); `howtos.sh`,
+  not run (below), skips with why those a scene child cannot hold
+  (`howtos-node` and the two needing the install's own boot mrepo with
+  stage 2, crud's `notes` with no package laying `notes`). Since
+  2026-12-06, `mycelium-git` takes `runtime` as a plane, not a layer
+  (`runtime/inbox`, `runtime/done`; `runtime` alone refused): the
+  released modules' own tests in the tree that build a `runtime` layer
+  (`mrepo-base-boot`'s `build.test.js` and `deploy.test.js`,
+  `mrepo-base-container`'s, and those building an mrepo of the runtime
+  package's structure with today's modules) fail; not repaired, their
+  packages' bundles keeping their own copies.
+- **The released world's end-to-end scripts are not run** (2026-12-06;
+  every script in `base-linux-haicc`'s `test/` but `ring.sh`, and the
+  boot component's test, `/test/validate`): they install and exercise
+  released packages, not active, so they are not part of validation
+  until their packages are brought over (`base-docs-hdlc`,
+  "Validation"), nor runnable from a fresh clone, whose sources hold
+  the active packages' bundles only; `howtos.sh` reads
+  `tools/lib/parked.js`, removed. Affects what they covered (the `haicc`
+  command end to end, the boot, a swarm, a component and its pages, the
+  how-tos): untested until each comes back.
 - **A node with a kind and data: one variant a position** (found
   2026-12-02; for the structure discussion): the documentation has a
   node's kind as the variant at its position (a swarm's,
@@ -226,8 +244,8 @@ the path not built is the rule's and the vision's, not an issue.
   (`<type>/record`); one position has one variant, so a node with both
   is not expressed. Today none has both: crud adds to topics that have
   no kind.
-- **Parked packages lay the registry link of before** (2026-11-30):
-  the packages that define a parked mrepo (the haicc and peer
+- **Some released packages lay the registry link of before**
+  (2026-11-30): the packages that define such an mrepo (the haicc and peer
   components, the workbench, `base-package-splectral`, ...) lay
   `mrepo/avro/registry/link.json`, not
   the laid record `avro/registry/link/first.json`, and no links' index:
@@ -243,13 +261,14 @@ the path not built is the rule's and the vision's, not an issue.
   (`base-package-info`, `-protocol`, `-boot`, `-haicc`) is its ring
   itself. Until resolved, such a package is tested through the ring that
   holds it (the service package through the runtime's).
-- **The install's sources read in four places** (2026-12-02; the fourth
-  2026-12-06): `mrepo-base-request`'s `sourcesOf` and `available`
+- **The install's sources read in five places** (2026-12-02; the fourth
+  and the fifth 2026-12-06): `mrepo-base-request`'s `sourcesOf` and `available`
   (`lib/sources.js`), which `info/extract` uses, and the how-to runner,
   finding a how-to's script; the boot's own (`mrepo-base-boot`, `fetch`,
   `available`); the registry's (`mrepo-base-avro-registry`,
-  `internal/store`); and the minimal boot's (`base-boot-boot`,
-  `deploy`), `<work>/sources/` found by position: the same reading, each
+  `internal/store`); the minimal boot's (`base-boot-boot`, `deploy`)
+  and a package's own unpacking (`base-package-unpack`, `unpack/place`),
+  `<work>/sources/` found by position: the same reading, each
   its copy, against "Single concern" ("never copied by hand"): folded
   onto the one helper later.
 - **A how-to's scene children share the namespace `local`** (2026-12-03,
