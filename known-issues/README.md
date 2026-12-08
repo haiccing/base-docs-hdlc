@@ -76,8 +76,8 @@ the path not built is the rule's and the vision's, not an issue.
 - **The runtime package's deployed test failed once, saying nothing**
   (2026-11-28): the registry's deploy in the boot hook, "Failed, nothing
   of it kept", the same line, the same assertions: in the pre-release of
-  `haiccing/base-package-runtime`, `/test/deployed`, and in
-  `ring-test.js`'s stage 1 on the runtime ring, in the cloud session; in
+  `haiccing/base-package-runtime`, `/test/deployed`, and in the test
+  rig's first stage on the runtime ring, in the cloud session; in
   the registry's deployed test; at a boot, an install by hand from the
   full sources, the commission failed. Its failing line, the boot hook's
   registry deploy, reads the deploying mrepo's manifest through XPath
@@ -213,9 +213,8 @@ the path not built is the rule's and the vision's, not an issue.
   and makes no node (`base-package-boot`'s `swarm-peer`, `howtos-node`;
   the examples in `base-docs-package`'s `howto/continuation-script` and
   `base-package-haicc`'s `howto/script` and `howto/hop`)). Each stays at
-  its last release until it is brought over. The code check reads with
-  the runner's `parse` the how-to scripts of the active packages, of the
-  template and of the packages given (`tools/code-check.js`); `howtos.sh`,
+  its last release until it is brought over. No check reads the how-to
+  scripts while `mrepo-base-howto` is dormant (its `pending`); `howtos.sh`,
   not run (below), skips with why those a scene child cannot hold
   (`howtos-node` and the two needing the install's own boot mrepo with
   stage 2, crud's `notes` with no package laying `notes`). Since
@@ -227,7 +226,7 @@ the path not built is the rule's and the vision's, not an issue.
   package's structure with today's modules) fail; not repaired, their
   packages' bundles keeping their own copies.
 - **The released world's end-to-end scripts are not run** (2026-12-06;
-  every script in `base-linux-haicc`'s `test/` but `ring.sh`, and the
+  every script in `base-linux-haicc`'s `test/`, and the
   boot component's test, `/test/validate`): they install and exercise
   released packages, not active, so they are not part of validation
   until their packages are brought over (`base-docs-hdlc`,

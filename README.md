@@ -301,9 +301,9 @@ package's boundary; signed off, it is tested in the packages that
 install it, then released; every active package is tested again,
 regularly. Each package's state and sign-offs are in its `package.json`
 (`base-docs-package`, "package.json"), read by the Platform State Report
-("Tooling", `platform-state.js`). Not built: the tools that run this
-flow (what to test read from the report, the sign-offs written by them);
-the test rig ("Tooling", `ring-test.js`) is run by hand.
+("Tooling", `base-engineering-platform`'s `platform-state.js`). Not
+built: the tools that run this flow (what to test read from the report,
+the sign-offs written by them).
 
 - **Development, in the principal package**: a change is made in the
   package that is the principal of the code it changes
@@ -337,8 +337,9 @@ the test rig ("Tooling", `ring-test.js`) is run by hand.
   install includes it, not in every package there is. A prompt for a
   test carries its surface; one without it is not ready to be handed
   over.
-- **The checks**: the READMEs, the code, every active package against
-  the package structure: no problems.
+- **The checks**: run by each package's own tests on itself (`/test/info`,
+  `/test/code`, `/test/package`): its READMEs, its code, its structure: no
+  problems.
 - **A package is deployed on its own and tested there**: installed as an
   mrepo from its own list, its tests run in it where it runs; the
   general approach, the package specification's rule
@@ -352,7 +353,8 @@ the test rig ("Tooling", `ring-test.js`) is run by hand.
   mid-rewrite.
 - **The implementation validation**: every pattern a package implements
   (its kind, a layer, hooks, a service, a continuation script) has a
-  how-to naming it; one without fails the code check.
+  how-to naming it; no check runs it now (`pkgm-base-check`'s
+  `pending`).
 - **The release is the authoritative build, the package the authority on
   its information**: a package's information (its `package.json`'s
   `status`, `pending`, `signoff`) is updated at any time, without a
@@ -437,7 +439,7 @@ How the packages are brought to schemas, while it lasts; the design:
   agent): `step/<label>`, made from `execute/next` at the step's start,
   plain-merged back into it when the step is done. Its branch point is
   the step's input; what changed is the branch against it, files not yet
-  committed included (the rig's `--from`, "Tooling", `ring-test.js`).
+  committed included.
 - **Plain merges**, no squash, no rebase: history reaches `main` as it
   happened. No force-push on any branch; a branch is deleted only after a
   plain merge.
@@ -581,80 +583,44 @@ and its compaction are that cycle.
 
 ## Tooling
 
-Today's tooling, beside the packages (`tools/`), not in them, until the
-HDLC is a protocol of its own. Kept to become packages: one tool, one
-concern; what two tools share in `lib/`; a tool reads and writes files and
-prints one line of JSON a result, so another can use it. Each run from
-the repository's root with Bare: `tools/bare tools/<tool>` (a `.sh`
-with `sh`).
+Today's tooling, in `tools/` and, as each moves into its package, in
+modules, until the HDLC is a protocol of its own. Kept to become
+packages: one tool, one concern; what two tools share in `lib/`; a tool
+reads and writes files and prints one line of JSON a result, so another
+can use it. Each run from the repository's root with Bare, from where it
+is: `tools/bare tools/<tool>` (a `.sh` with `sh`), or `tools/bare
+<org>/<module>/<tool>`.
 
 - `install.sh`: the dependencies, replayed from the lockfile.
 - `release.js`: the active packages assembled and bundled into the
-  sources (every other package's last bundle and manifest entry kept,
-  never rebuilt; a fresh clone's sources hold the active packages only),
-  Bare's tarball, the `haicc` installer; `--strict` refuses a report
-  not current (current at release, "Validation"). For every platform of `lib/platforms.js` (`linux-x64`,
+  sources by `base-package-builder`'s programs (every other package's
+  last bundle and manifest entry kept, never rebuilt; a fresh clone's
+  sources hold the active packages only),
+  Bare's tarball, the `haicc` installer; `--strict` refuses a report not
+  current (current at release, "Validation"). For every platform of
+  `base-engineering-platform`'s `lib/platforms.js` (`linux-x64`,
   `linux-arm64`): one bundle a package carrying each one's native
   addons, Bare's tarball and pin for each. The tools themselves run on
   `linux-x64`.
-- `package-test.js <org>/<package>`: a package's pre-release.
-- `package-template.sh <org>/<package>`: a package brought to its
-  organisation's template, its generic tests copied, its pin recorded.
+- `pear-full-square/base-package-builder/package-test.js <package
+  folder>... [--force] [--root=<folder>]`: a package's pre-release; its
+  `package-assemble.js` and `package-bundle.js`, a package's modules
+  assembled, its bundle written; `generic-tests.js <org>/<package>...`:
+  a package brought to its organisation's template, its generic tests
+  copied, its pin recorded (`base-package-builder`'s README).
 - `products.sh <module>` (from `main`), `packages.sh -m <what>
   <org>/<package>`: the product repositories updated.
-- `lib/orgs.js`: the organisations, one list every tool reads: each its
-  template and the organisations its packages may depend on; the five
-  statuses (`STATUSES`); the packages here, two ways: the active ones,
-  their status `active` (`packagesHere`, `isActive`; a list given
-  replaces the status, for a test), every one whatever its state
-  (`packagesAll`). `release.js` builds only the active ones,
-  `code-check.js` and `info-extract.js` check them unless given others,
-  `lib/scope.js` refuses any other in a scope.
-- `platform-state.js [--json]`: the Platform State Report, made when it
-  is wanted, never committed: every package here, every organisation,
-  whatever its status, and every module of ours, from their
-  `package.json` files and folders. A package: its `status`, `pending`,
-  `signoff`, its top-level modules, its minimal install's list but
-  itself (`install`), the packages whose list names it (`dependents`),
-  the modules it is the principal of, and the modules its next build
-  changes (`nextBuild`: a module changed against its copy, added,
-  dropped, with the last commit of its source). A module: its `status`,
-  `pending`, the modules of ours its own code imports, the packages
-  naming it principal, those carrying a copy. The problems (a module
-  with no principal or more than one, a list naming a package not
-  here), said, not failed. Markdown, or one line of JSON.
-- `scope.js <org>/<package>...`: a test's scope, the packages given
-  with the packages in their lists, one level, and the modules they
-  carry (`lib/scope.js`; our modules by name, `lib/ours.js`); a package
-  not active refused; `scope.js --changed [--from=<branch>]`: a step's
-  inputs from its change, the active packages whose own files changed
-  since the branch point (not their modules' copies, reports,
-  dispatcher), apart the changed ones not active (`released`), and the
-  modules changed, then their scope.
-- `ring-test.js <org>/<package>... [--from=<branch>] [--dependents]
-  [--force]`: the test rig over that scope, in stages, each only when
-  the one before passed, the cheapest that can fail first: the checks
-  over the scope, every bundle of the scope made, then the own tests of
-  its modules changed since the branch point (the bundles first: a
-  module's own test may start a package from `sources/`, and a deployed
-  test runs the others' bundles); the scope's packages changed
-  pre-released; the rest pre-released, and a deploy test,
-  `base-linux-haicc`'s `test/ring.sh`: an install made from scratch on
-  a sources folder of its own, holding the scope and what the install
-  needs to come up (the app, the boot and its fixtures: support only,
-  not tested), the inputs' minimal installs deployed and their
-  validation tests run, torn down; an input that unpacks itself
-  (`deploy` in its entries) left out of it, its `deployed` test, in its
-  pre-release, its deploy test. With `--dependents`, the same over the
-  active packages outside the scope whose list names an input or that
-  carry a changed module. What changed is against the branch point with
-  `--from` (default `execute/next`; a batch's run on `execute/main`,
-  `main`).
-- `info-extract.js`, `code-check.js`: the checks, limited to the
-  packages given, any package here (none: every active one; the pattern
-  check over the active packages and each organisation's template; the
-  status of every package and module, one of the five, `code-check.js`'s);
-  `info-view.js`: the docs view, the docs mrepo of a transient install
+- `pear-full-square/base-engineering-platform`'s `lib/orgs.js`: the
+  organisations, one list every tool reads: each its template and the
+  organisations its packages may depend on; the five statuses
+  (`STATUSES`); the packages here, two ways: the active ones, their
+  status `active` (`packagesHere`, `isActive`; a list given replaces the
+  status, for a test), every one whatever its state (`packagesAll`).
+  `release.js` builds only the active ones.
+- `pear-full-square/base-engineering-platform/platform-state.js [--json]
+  [--root=<folder>]`: the Platform State Report, made when it is wanted,
+  never committed (`base-engineering-platform`'s README).
+- `info-view.js`: the docs view, the docs mrepo of a transient install
   (every package the sources offer) in one page, browsed by keywords.
 - `docker.sh`: a Docker daemon made sure to answer (none runs when a
   cloud session starts).
@@ -662,9 +628,8 @@ with `sh`).
   over (`known-issues`): the boot's test,
   `SOURCES=$PWD/sources tools/bare sources/haiccing/base-component-boot.bundle /test/validate`
   (nothing left running after, `pgrep -fa "bin/bare"`); the end-to-end
-  scripts, `base-linux-haicc`'s `test/` but `ring.sh` (the rig's deploy
-  test), run with `sh`: `core.sh`, `run.sh`, `splectral.sh`,
-  `howtos.sh` (each how-to in a scene of its own, a few by their keys,
+  scripts, `base-linux-haicc`'s `test/`, run with `sh`: `core.sh`,
+  `run.sh`, `splectral.sh`, `howtos.sh` (each how-to in a scene of its own, a few by their keys,
   `<org>/<package>/<name>`), what each covers on that `test/` page;
   `swarm.sh`, a swarm on one host; `container.sh`, the `haicc` command
   in a container (Docker; no container left after, `docker ps -a
