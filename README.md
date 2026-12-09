@@ -153,7 +153,9 @@ Each made when the work needs it, its mission one sentence.
 - **Shared in development, copied into packages**: a module is shared in
   development and copied into each package that needs it, sealed in its
   bundle (package self-containment); packages share nothing at run time;
-  a package is replaced as a whole.
+  a package is replaced as a whole. A module's copy is its repository as
+  is, its pages, `LICENSE` and state included; left out only what is not
+  the repository's (`base-docs-package`, "Modules").
 - **Validation at the boundary**: input is validated once, where it
   enters, by the one validator for its kind; inside, the happy path. A
   failure stops the work and says why.
@@ -305,11 +307,24 @@ regularly. Each package's state and sign-offs are in its `package.json`
 built: the tools that run this flow (what to test read from the report,
 the sign-offs written by them).
 
-- **Development, in the principal package**: a change is made in the
-  package that is the principal of the code it changes
-  (`base-docs-package`, `principal`) and tested within that package's
-  boundary: its own tests, and deployed on its own and tested there, by
-  its `deployed` test where it has a `deploy.js`.
+- **Code and info**: info is what is not code: the pages written by
+  hand (`*.md`), `LICENSE`, and `package.json`'s `description`,
+  `status`, `pending` and `signoff`. Code is the rest, code and its
+  set-up, and what a build generates (`modules/`, `modules/README.md`,
+  `third-party.json`, `test-reports/`), a carried module's own info
+  apart: info, as in its repository. A change of info changes a
+  repository's info state, not its release state: no rebuild, no
+  sign-off; an info change never triggers a release, a documentation
+  package's included, which is why it is made at any time.
+- **Development, in one package**: a task implements code in one
+  package, in the modules it carries and is the principal of
+  (`base-docs-package`, `principal`; a module with no clear principal
+  discussed), and tests it within that package's boundary: its own
+  tests, and deployed on its own and tested there, by its `deployed`
+  test where it has a `deploy.js`. Info in any module it carries is
+  changed there too; every other repository, package or module, is
+  changed outside it, info only, in the same task. A code change to
+  another package is a task of its own, in the backlog.
 - **The package's sign-off**: its tests passed and its closing cold
   review signed off ("Work"); recorded in its `signoff`, `package`: the
   date and the commit signed off.
@@ -321,8 +336,9 @@ the sign-offs written by them).
 - **Regression**: every active package tested, regularly; recorded in
   each one's `signoff`, `regression`.
 - **A change touching several packages**: its affected packages
-  (`base-docs-haicc`, "Terms"), listed and ordered, each developed and
-  signed off in turn; one integration for them all.
+  (`base-docs-haicc`, "Terms"), listed and ordered, a task each, in
+  turn; a package carrying a changed module takes it at its next task's
+  module update ("Work").
 - **A value the code writes by a known type is type checked by tests**:
   what it writes is checked against the real type in the test of the
   package that declares it, the module's own tests with stand-ins
@@ -356,11 +372,11 @@ the sign-offs written by them).
   how-to naming it; no check runs it now (`pkgm-base-check`'s
   `pending`).
 - **The release is the authoritative build, the package the authority on
-  its information**: a package's information (its `package.json`'s
-  `status`, `pending`, `signoff`) is updated at any time, without a
-  rebuild, and goes into its next build. A report stays the record of
-  the content it was run on, a change leaving it stale; it must be
-  current only when the package is released (`release.js --strict`).
+  its information**: a package's information ("Code and info") is
+  updated at any time, without a rebuild, and goes into its next build.
+  A report stays the record of the content it was run on, a change
+  leaving it stale; it must be current only when the package is
+  released (`release.js --strict`).
 - **A test waits for a process to end** (`kill -0`), not only for it to
   stop answering; nothing left running after a run.
 - **A test run's last lines are read**: a filter on the output can hide
@@ -452,10 +468,10 @@ How the packages are brought to schemas, while it lasts; the design:
 
 - **Each package and module has a repository of its own**, at the path
   it has in development, `<org>/<repo>`. Once validated, each one that
-  changed is updated from development: a module's history split and
-  plain-merged into its repository; a package's folder written over its
-  repository's `main`. When the human asks, or at a milestone agreed
-  with them: not after every change.
+  changed is written over its repository's `main` as is, a carried
+  module from the package's copy, at the end of its task by local's run
+  ("Work"): in local's own copy of the repository, synced with GitHub,
+  the change applied, committed and pushed.
 - **Everything done with a package, done on its own**: from package
   self-containment, a package is built, tested, pushed and released on
   its own, from the commit it was tested at. A package that passed its
@@ -474,8 +490,8 @@ How the packages are brought to schemas, while it lasts; the design:
 
 Work is a cycle of continuous improvement through dialogue: each member
 does the work as they see it and asks for feedback, not trying to be
-right first time; a step, its cold and collaborative reviews, its digest
-and its compaction are that cycle.
+right first time; a step, its cold and collaborative reviews and its
+compaction, and a task's digest, are that cycle.
 
 - **Scheduled work**: requests, from a person or from `haici`, planned
   into phases and items; an agent takes up an item it may do alone.
@@ -507,6 +523,19 @@ and its compaction are that cycle.
   page that owns the fact; the ripples, every other place that repeats
   it or depends on it, listed, not edited; then each its own pass, topic
   by topic, or marked for later. Being learnt.
+- **A task, one package** ("Validation"): first its moved-on modules
+  brought into the package as is and its baseline tested, what fails
+  there a task of its own, done first; then the implementation. It
+  rebuilds its own package only; the packages carrying a changed module
+  are noted, each taking it at its next task.
+- **Fixed commit points**: a task commits at the end of its steps 3, 4,
+  5, 6, 8, 10 and 11 only (`splectrum/engineering-cpi`'s model task);
+  then it is handed over to local.
+- **Local's run and its report**: local pushes, integrates, releases and
+  closes the task, from its own copies of the repositories, each step a
+  dry run first where it has one; it reports back on CPI's `main`, each
+  step's outcome, a failure included. The step a failure returns to is
+  settled when it first happens, then made a rule.
 - **A new pattern, a how-to**: a pattern not done before gets a how-to:
   a proof of concept first, saved as a how-to, then the implementation.
   The how-to lives in the package the pattern belongs to and names it,
@@ -543,20 +572,20 @@ and its compaction are that cycle.
   that rule's order; its known issue asked for; a note, not
   holding the sign-off, unless it writes wrong state; no direct code
   proposed beyond completing the request failed with the error inside.
-- **A step ends in a digest and a compaction**: once a step is closed,
-  its decisions in the documentation and its handover written, the agent
-  that worked it digests the segments of the conversation since the last
-  digest (what they did; the corrections, the context lost, the relays,
+- **A step ends in a compaction, a task in a digest**: once a task is
+  closed by local, its layer gone, its conversation is digested from the
+  transcript, one digest a task: the agent that worked it digests it
+  (what they did; the corrections, the context lost, the relays,
   the questions and the slips in them, each pointing to its evidence);
-  an agent with no context digests the same segments from the
-  transcript, apart, neither shown the other's; the two compared, each
-  finding saying who found it; the findings kept, not confirmed finding
-  by finding; the human reads the measure's summary and its patterns and
-  discusses them; then the context is
-  compacted, by the human while the work is collaborative, and the next
-  step starts from the documentation, not from a summary. Sessions in
-  parallel each digest their own. Once the cycle is proven, it runs in
-  agents, each cycle self-contained.
+  an agent with no context digests the same, apart, neither shown the
+  other's; the two compared, each finding saying who found it; the
+  findings kept, not confirmed finding by finding; the human reads the
+  measure's summary and its patterns and discusses them. Once a step is
+  closed, its decisions in the documentation and its handover written,
+  the context is compacted, by the human while the work is
+  collaborative, and the next step starts from the documentation, not
+  from a summary. Sessions in parallel each digest their own. Once the
+  cycle is proven, it runs in agents, each cycle self-contained.
 - **How a task reads**: **asked**, a request from a member, not yet
   discussed; **settled**, what the team agreed in discussion, in the
   words used and who said what, built as written; **left to us**, handed
