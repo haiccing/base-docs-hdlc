@@ -615,8 +615,8 @@ compaction, and a task's digest, are that cycle.
 Today's tooling, in `tools/` and, as each moves into its package, in
 modules, until the HDLC is a protocol of its own. Kept to become
 packages: one tool, one concern; what two tools share in `lib/`; a tool
-reads and writes files and prints one line of JSON a result, so another
-can use it. Each run from the repository's root with Bare, from where it
+reads and writes files, its output consistent across the board, its
+format the caller's concern. Each run from the repository's root with Bare, from where it
 is: `tools/bare tools/<tool>` (a `.sh` with `sh`), or `tools/bare
 <org>/<module>/<tool>`.
 
@@ -636,7 +636,9 @@ is: `tools/bare tools/<tool>` (a `.sh` with `sh`), or `tools/bare
   `package-assemble.js` and `package-bundle.js`, a package's modules
   assembled, its bundle written; `generic-tests.js <org>/<package>...`:
   a package brought to its organisation's template, its generic tests
-  copied, its pin recorded (`base-package-builder`'s README).
+  copied, its pin recorded; its actions `bundle/validate`,
+  `bundle/diff`, `bundle/compare`, a bundle against its root, its
+  release, another (`base-package-builder`'s README).
 - `products.sh <module>` (from `main`), `packages.sh -m <what>
   <org>/<package>`: the product repositories updated.
 - `pear-full-square/base-engineering-platform`'s `lib/orgs.js`: the
