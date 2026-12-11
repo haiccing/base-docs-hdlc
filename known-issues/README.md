@@ -8,12 +8,19 @@ here.
 
 ## Exception patterns
 
-An exception pattern with no execution path yet is handled by
-`base-docs-hdlc`'s rule, "Single concern", "An exception path never
-holds the work up": it goes here where it belongs to no single package,
-its trace where there is one. The
-issue is the behaviour that results (a request waits, saying nothing);
-the path not built is the rule's and the vision's, not an issue.
+An exception pattern with no execution path yet (`base-docs-hdlc`,
+"Single concern", "Happy path, exceptions apart") is placed, in order:
+
+1. **Into the request**, where at hand and simple: completed failed,
+   the error inside.
+2. **Else a known issue**: in its package's or module's `pending` (its
+   `package.json`), or here where it belongs to no single package; its
+   trace where there is one.
+3. **Else silent**: a timeout's.
+
+A known issue (2) is the behaviour that results (a request waits,
+saying nothing); the path not built is the rule's and the vision's, not
+an issue.
 
 ## Keeping it
 
