@@ -176,10 +176,11 @@ In engineering terms; each says where it is built.
     documentation package's included; made at any time, into the
     package's next build.
 - **The flow**:
-  - **Development, in one package**: code in the package and the
-    modules it is principal of, tested within its boundary; other
-    repositories info only; a code change elsewhere a task of its own.
-    CPI the exception ("CPI's interface"): no build, no release.
+  - **Development, in a task's packages**: code in each package the
+    task names and the modules it is principal of, each tested within
+    its boundary; other repositories info only; code elsewhere a task of
+    its own. CPI the exception ("CPI's interface"): no build, no
+    release.
   - **Done**: a requirement's sign-off tests passed; a requirement comes
     with them.
   - **The package's sign-off**: its tests passed and its closing review
@@ -189,7 +190,8 @@ In engineering terms; each says where it is built.
   - **Release**: each changed package on its own, once integration is
     signed off ("Products").
   - **Regression**: every active package, regularly.
-  - **Several packages**: listed and ordered, a task each.
+  - **Several packages**: listed and ordered in one task, a shared
+    module's principal first, its copy the same in each.
   - **Not built**: the tools that run the flow.
   - **Over the active packages**: only a package whose status is
     `active` is built and tested; one not active stays at its last
@@ -236,7 +238,7 @@ In engineering terms; each says where it is built.
   - **The roadmap**: the order: the aim, the priorities, the phases, the
     current phase's plan, the product (`base-docs-roadmap`).
   - **The scheduled work**: requests, from a person or from `haici`, an
-    item a task ("CPI's interface").
+    item a task, with the items it pulls in ("CPI's interface").
   - **The way through**: a direction enters the roadmap when it is given
     a place in the order, becomes scheduled work when designed and
     requested, and leaves the vision then.
@@ -276,7 +278,8 @@ and recorded, a task at a time.
 - **What it deals with**: tasks: a request taken up, planned with the
   collaborator, worked by its task leader and agents, digested.
 - **Its input**: the backlog's requests, a line each, the first the
-  next, groomed between tasks; a task takes one up at its start.
+  next, groomed between tasks; a task takes one up at its start, and
+  the lines it names, pulled in.
 - **Its output**: the repositories changed ("Products"), their release,
   the digest's findings and measure.
 - **Every change through a task**: every repository, CPI's own among
