@@ -284,7 +284,8 @@ and recorded, a task at a time.
   the digest's findings and measure.
 - **Every change through a task**: every repository, CPI's own among
   them.
-- **Its own records**: the backlog and the work in progress, outside
-  that rule.
+- **Its planning, outside that rule**: its planning list's commits on
+  its `main` (CPI's `docs/planning/`): the backlog, the work in
+  progress (`wip/`), the sources list (`sources.json`).
 - **The rest is CPI's own**: how a task runs, its agents, its
   documentation.
