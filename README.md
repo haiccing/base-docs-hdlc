@@ -179,8 +179,10 @@ In engineering terms; each says where it is built.
   - **Development, in a task's packages**: code in each package the
     task names and the modules it is principal of, each tested within
     its boundary; other repositories info only; code elsewhere a task of
-    its own. CPI the exception ("CPI's interface"): no build, no
-    release.
+    its own. The exceptions, their code changed in the task too, no
+    build, no release of their own: CPI ("CPI's interface"); the
+    platform's own third-party repositories, the active packages'
+    third-party code from GitHub, carried by commit.
   - **Done**: a requirement's sign-off tests passed; a requirement comes
     with them.
   - **The package's sign-off**: its tests passed and its closing review
