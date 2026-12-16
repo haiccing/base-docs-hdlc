@@ -233,7 +233,8 @@ an issue.
   package's structure with today's modules) fail; not repaired, their
   packages' bundles keeping their own copies.
 - **The released world's end-to-end scripts are not run** (2026-12-06;
-  every script in `base-linux-haicc`'s `test/`, and the
+  every script in `base-linux-haicc`'s `test/` but `core.sh`, the
+  package's own test, and the
   boot component's test, `/test/validate`): they install and exercise
   released packages, not active, so they are not part of validation
   until their packages are brought over (`base-docs-hdlc`,

@@ -58,7 +58,9 @@ In engineering terms; each says where it is built.
   every state it ran on by commit, its environment and its
   nondeterministic inputs, enough to run it again; metrics and audit are
   then needed only at the boundary. Not built: the records lack the
-  environment and the nondeterministic inputs.
+  environment and the nondeterministic inputs; the third-party code
+  and Bare's runtime are taken at their latest, the third-party modules
+  recorded by name only.
 - **Cascading links**: the link from a context down to a process is
   authoritative, the link back up informative. Built: an mrepo's links;
   the install's registry, the work folder's `mrepos/`.
@@ -182,7 +184,7 @@ In engineering terms; each says where it is built.
     its own. The exceptions, their code changed in the task too, no
     build, no release of their own: CPI ("CPI's interface"); the
     platform's own third-party repositories, the active packages'
-    third-party code from GitHub, carried by commit.
+    third-party code from GitHub, taken at its latest.
   - **Done**: a requirement's sign-off tests passed; a requirement comes
     with them.
   - **The package's sign-off**: its tests passed and its closing review
