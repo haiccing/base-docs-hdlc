@@ -110,9 +110,6 @@ an issue.
   it has no commission, the registry's deploy is in its `boot` hook.
   Noted, not changed. Affects a command that arrives while the
   commission runs: what the commission does is not all done yet.
-- **An apostrophe in a test's title or message breaks its file**: the
-  parser of a test run's output; a filter on the output hides it.
-  `base-docs-hdlc`, "Validation", reads a run's last lines for it.
 - **The `request` type's `processing` default names `path`**, a field
   it does not have (seen 2026-11-29); harmless, a default.
 - **A request waiting on a job waits for ever after a restart, saying
@@ -218,7 +215,7 @@ an issue.
   its position: `mrepo-base-swarm`; and the how-tos that make a node or
   a kind with `crud/create`, which adds a record to a topic that exists
   and makes no node (`base-package-boot`'s `swarm-peer`, `howtos-node`;
-  the examples in `base-docs-package`'s `howto/continuation-script` and
+  the examples in `haiccing/base-package-builder`'s `howto/continuation-script` and
   `base-package-haicc`'s `howto/script` and `howto/hop`)). Each stays at
   its last release until it is brought over. No check reads the how-to
   scripts while `mrepo-base-howto` is dormant (its `pending`); `howtos.sh`,

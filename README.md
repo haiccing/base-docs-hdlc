@@ -21,7 +21,7 @@ The haicc delivery lifecycle: how work is done, from a request to running softwa
 
 ## Principles
 
-In engineering terms; each says where it is built.
+In engineering terms; each built outside the builder package says where.
 
 - **A request is the unit of change**: work starts as a request and
   grows into its result by execution. What has a history of its own is
@@ -47,26 +47,24 @@ In engineering terms; each says where it is built.
     in passes a boundary process, validated and checked there.
   - **Scope**: the platform's layer of concern, on top of the
     third-party layer.
-  - **Built**: sealed packages and their reports; a request in
+  - **Built**: a request in
     processing; the download, the boundary process for the sources.
   - **Not yet**: a linked folder is checked nowhere; a pair's container
     image is pulled from inside.
 - **A test reads execution data**: execution records; a separate reading
-  gives a verdict, a narrative or a diagnosis. In part: the test
-  reports.
+  gives a verdict, a narrative or a diagnosis.
 - **Execution is repeatable exactly**: a run records its invocation,
   every state it ran on by commit, its environment and its
   nondeterministic inputs, enough to run it again; metrics and audit are
   then needed only at the boundary. Not built: the records lack the
   environment and the nondeterministic inputs; the third-party code
-  and Bare's runtime are taken at their latest, the third-party modules
-  recorded by name only.
+  and Bare's runtime are taken at their latest.
 - **Cascading links**: the link from a context down to a process is
   authoritative, the link back up informative. Built: an mrepo's links;
   the install's registry, the work folder's `mrepos/`.
 - **Ids, not versions**: a validated instance gets an id; the commit
   that records it is its place in the history, the authoritative record.
-  Built: packages pinned by commit, bundles by their content's hash.
+  Built: packages pinned by commit, in CPI's bases and release tags.
 - **State in layers, a concern each**: external state on `main`,
   settled: results, notes, designs, decisions; internal state in the other layers, some local to the
   machine, some wider; nothing hidden in code. History is kept as it
@@ -140,13 +138,14 @@ In engineering terms; each says where it is built.
 
 ## Documentation
 
-- **It follows the implementation**: it says what was built, nothing
-  more. What is not built is the vision's (`base-docs-vision`), or
-  scheduled work.
+- **Written first**: a change's documentation is written final before its
+  code.
+- **What is built**: once built, it says what was built, nothing more; what
+  is not built is the vision's (`base-docs-vision`), or scheduled work.
 - **Single-concern pages, each fact once**:
   - **Beside what it documents**: a README in every folder, reached from
     the one above.
-  - **Generic and own**: the generic in the documentation packages; a
+  - **Generic and own**: the generic with the builder package; a
     package or a module documents only its own.
   - **Crossing packages**: a concern given its context in the
     structure, so it too has one page.
@@ -172,19 +171,19 @@ In engineering terms; each says where it is built.
 - **Code and info**:
   - **Info**: what is not code: the hand-written pages (`*.md`),
     `LICENSE`, `package.json`'s `description`, `status`, `pending`,
-    `signoff`; a carried module's own info too.
-  - **Code**: the rest, what a build generates included.
+    `signoff`.
+  - **Code**: the rest.
   - **An info change**: no rebuild, no sign-off, no release, a
     documentation package's included; made at any time, into the
     package's next build.
 - **The flow**:
-  - **Development, in a task's packages**: code in each package the
-    task names and the modules it is principal of, each tested within
-    its boundary; other repositories info only; code elsewhere a task of
-    its own. The exceptions, their code changed in the task too, no
-    build, no release of their own: CPI ("CPI's interface"); the
-    platform's own third-party repositories, the active packages'
-    third-party code from GitHub, taken at its latest.
+  - **Development, in a task's packages**: code in each package the task
+    names, each tested within its boundary; other repositories info
+    only; code elsewhere a task of its own. The exceptions, their code
+    changed in the task too, no build, no release of their own: CPI
+    ("CPI's interface"); the builder package; the platform's own
+    third-party repositories, the active packages' third-party code from
+    GitHub, taken at its latest.
   - **Done**: a requirement's sign-off tests passed; a requirement comes
     with them.
   - **The package's sign-off**: its tests passed and its closing review
@@ -194,9 +193,7 @@ In engineering terms; each says where it is built.
   - **Release**: each changed package on its own, once integration is
     signed off ("Products").
   - **Regression**: every active package, regularly.
-  - **Several packages**: listed and ordered in one task, a shared
-    module's principal first, its copy the same in each.
-  - **Not built**: the tools that run the flow.
+  - **Several packages**: listed and ordered in one task.
   - **Over the active packages**: only a package whose status is
     `active` is built and tested; one not active stays at its last
     release, its info still updated, and active code never depends on
@@ -222,8 +219,7 @@ In engineering terms; each says where it is built.
 ## Products
 
 - **A repository each**: every package and module, at its development
-  path, `<org>/<repo>`; a changed one written over its `main` at the end
-  of its task, once validated.
+  path, `<org>/<repo>`.
 - **Released on its own**: a package built, tested and released from
   the commit it was tested at; nothing waits for the rest, no release of
   everything at once.
@@ -265,9 +261,8 @@ In engineering terms; each says where it is built.
     met there back to design, not worked around.
 - **Localised, then the ripples**: a change made where it is first,
   what it touches after.
-  - **In code**: worked, implemented and tested in its principal
-    package ("Validation"); the other packages' copies, integration and
-    the release carried out by background processes, not waited for.
+  - **In code**: worked, implemented and tested where it is first;
+    integration and the release carried out after, not waited for.
   - **In documentation**: the source first, the one page that owns the
     fact; the ripples, every other place that repeats it or depends on
     it, listed, not edited; then each its own pass, topic by topic, not
