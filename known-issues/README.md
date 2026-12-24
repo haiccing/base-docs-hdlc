@@ -215,7 +215,8 @@ an issue.
   its position: `mrepo-base-swarm`; and the how-tos that make a node or
   a kind with `crud/create`, which adds a record to a topic that exists
   and makes no node (`base-package-boot`'s `swarm-peer`, `howtos-node`;
-  the examples in `haiccing/base-package-builder`'s `howto/continuation-script` and
+  the examples in `haiccing/base-package-builder`'s
+  `howto/package-builder/continuation-script` and
   `base-package-haicc`'s `howto/script` and `howto/hop`)). Each stays at
   its last release until it is brought over. No check reads the how-to
   scripts while `mrepo-base-howto` is dormant (its `pending`); `howtos.sh`,

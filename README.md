@@ -208,8 +208,9 @@ In engineering terms; each built outside the builder package says where.
     accident fails.
   - **Tests and how-tos self-contained** ("Self-contained"): each
     carries its scene, its steps with their expected answers, and its
-    report; run in the validation, a failing one fails the release. A
-    how-to is documentation that runs, reviewed by an AI as its user.
+    report; run in the validation, a failing one fails the release, but
+    for a dormant part's, a known issue, left out of it until it is
+    woken. A how-to is documentation that runs, reviewed by an AI as its user.
   - **A typed value checked against its real type**, in the declaring
     package's test.
   - **A pattern implemented, a how-to naming it.**
